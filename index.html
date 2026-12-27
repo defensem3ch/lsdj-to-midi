@@ -8,7 +8,10 @@
     font-family: sans-serif;
     margin: 40px;
     max-width: 1800px;
+    color: #222;
   }
+  h1 { margin-top: 0; }
+  .hidden { display: none; }
   .output {
     margin-top: 30px;
     padding: 15px;
@@ -36,15 +39,11 @@
     border: 1px solid #999999;
     display: table-cell;
     padding: 1px 1px;
-
   }
   .dc2 {
     border: 1px solid #999999;
     display: table-cell;
     padding: 1px 1px;
-  }
-  .dc2:first-letter {
-    background-color: #CCC;  
   }
   .dc3 {
     display: table-cell;
@@ -53,99 +52,2070 @@
     background-color: #EEE;
     border: 1px solid #999999;
     display: table-cell;
-    padding: 1px 1px;  
+    padding: 1px 1px;
   }
   .divTableBody {
     display: table-row-group;
   }
+  .panel {
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 18px 0;
+    background: #fafafa;
+  }
+  .panel h2, .panel h3 { margin-top: 0; }
+  .mapping-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .mapping-controls fieldset {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+  .mapping-controls legend { font-weight: bold; padding: 0 4px; }
+  .base-channel-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .base-channel-row label { display: flex; flex-direction: column; font-size: 12px; color: #555; gap: 3px; }
+  .drum-rules label { display: block; margin: 4px 0; }
+  .preset-buttons button { margin: 2px 6px 2px 0; }
+  .mode-row label { margin-right: 14px; white-space: nowrap; }
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .channel-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+    align-items: start;
+  }
+  .channel-card {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    background: #fff;
+    min-height: 58px;
+  }
+  .channel-card.empty { opacity: .55; }
+  .channel-title { font-weight: bold; margin-bottom: 4px; }
+  .channel-title .role { font-weight: normal; color: #666; font-size: 12px; margin-left: 6px; }
+  .channel-program-select {
+    width: 100%;
+    margin: 2px 0 6px;
+    font-size: 12px;
+  }
+  .channel-program-note { display: block; margin: 2px 0 6px; }
+  .chip {
+    display: inline-block;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin: 2px 3px 2px 0;
+    font-family: monospace;
+    font-size: 12px;
+    background: #eef;
+    border: 1px solid #ccd;
+  }
+  .instrument-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .instrument-table-wrap {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .instrument-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    background: #fff;
+  }
+  .instrument-table th, .instrument-table td {
+    border-bottom: 1px solid #eee;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .instrument-table th {
+    position: sticky;
+    top: 0;
+    background: #f0f0f0;
+    z-index: 1;
+  }
+  .instrument-table th.sort-header {
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .instrument-table th.sort-header:hover { background: #e6e6e6; }
+  .instrument-table th.sort-header.sort-asc::after {
+    content: " \25B2";
+    font-size: 9px;
+  }
+  .instrument-table th.sort-header.sort-desc::after {
+    content: " \25BC";
+    font-size: 9px;
+  }
+  .instrument-table tr:hover { background: #f7f7ff; }
+  .instrument-table tr.muted-row { opacity: .5; }
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .type-PULSE { background: #dbeafe; }
+  .type-WAVE { background: #dcfce7; }
+  .type-KIT { background: #fef3c7; }
+  .type-NOISE { background: #fde2e2; }
+  .type-SPEECH { background: #e9d5ff; }
+  .type-UNKNOWN { background: #eee; }
+  .target-select { min-width: 130px; }
+  .clamp-select { min-width: 175px; }
+  .expand-cell { text-align: center; }
+  .expand-cell input { cursor: pointer; }
+  .instrument-table th.expand-header {
+    cursor: pointer;
+    user-select: none;
+  }
+  .instrument-table th.expand-header:hover { background: #e3e3e3; }
+  .hint { color: #666; font-size: 12px; }
+  .song-info { font-size: 15px; }
 </style>
 </head>
 <body>
+  <h1>LSDJ Converter</h1>
   <p>
-    Convert your LSDSNG data to HTML, JSON, or even a MIDI file.
+    Convert your LSDSNG data to HTML, JSON, or a MIDI file.
     <br><br>
-    Choose .lsdsng or .lsdprj file, select output type, and click convert.
+    Choose a .lsdsng or .lsdprj file, choose Simple or Advanced MIDI mode, then
+    click convert. Simple maps PU1/PU2/WAV/NOI to MIDI channels 1&ndash;4;
+    Advanced exposes the MIDI channel mapping controls.
     <br><br>
     <a href="https://github.com/defensem3ch/lsdj-to-midi">Github repo: lsdj-to-midi</a>
   </p>
 
-<form id="uploadForm">
-  <p>
-    <input type="file" id="file" accept=".lsdsng,.lsdprj">
-  </p>
+  <form id="uploadForm">
+    <p>
+      <input type="file" id="file" accept=".lsdsng,.lsdprj">
+    </p>
 
-  <p>Output format:</p>
-  <select id="outputMode">
-    <option value="midi">MIDI</option>
-    <option value="html">HTML</option>
-    <option value="json">Raw JSON</option>
-  </select>
+    <p>Output format:
+      <select id="outputMode">
+        <option value="midi">MIDI</option>
+        <option value="html">HTML</option>
+        <option value="json">Raw JSON</option>
+      </select>
+    </p>
 
-  <p>
+    <p id="modeRow" class="mode-row">MIDI mode:
+      <label><input type="radio" name="converterMode" id="modeSimple" value="simple" checked> Simple (MIDI channels 1&ndash;4)</label>
+      <label><input type="radio" name="converterMode" id="modeAdvanced" value="advanced"> Advanced (channel mapping)</label>
+    </p>
+    <p id="simpleModeHint" class="hint hidden">
+      Simple mode maps PU1 &rarr; MIDI 1, PU2 &rarr; MIDI 2, WAV &rarr; MIDI 3, and
+      NOI &rarr; MIDI 4. C/Table/R expansion, program changes, and channel
+      overrides are off. Switch to Advanced for the channel mapping controls.
+    </p>
+  </form>
+
+  <div id="songInfo" class="panel song-info hidden"></div>
+
+  <div id="mappingPanel" class="panel hidden">
+    <h2>MIDI channel mapping</h2>
+    <p class="hint">
+      Instruments follow their LSDJ channel by default. KIT instruments move to
+      channel 10, and noise follows the NOI base channel, which defaults to 10.
+      WAVE instruments stay on their base channel unless you override them. Set
+      an explicit target per instrument to override that, or mute an instrument
+      entirely. MIDI channel 10 is the General MIDI drum channel.
+    </p>
+
+    <div class="mapping-controls">
+      <fieldset>
+        <legend>Base channel defaults</legend>
+        <div class="base-channel-row">
+          <label>PU1<select id="basePu1"></select></label>
+          <label>PU2<select id="basePu2"></select></label>
+          <label>WAV<select id="baseWav"></select></label>
+          <label>NOI<select id="baseNoi"></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="drum-rules">
+        <legend>Drum routing</legend>
+        <label><input type="checkbox" id="kitsToTen" checked> KIT instruments &rarr; MIDI 10</label>
+        <label><input type="checkbox" id="clampKitDrums" checked> Clamp KIT drum notes to GM range</label>
+        <div class="hint">Notes outside 27&ndash;87 are folded by octaves back into the GM drum range.</div>
+      </fieldset>
+
+      <fieldset class="drum-rules tempo-rules">
+        <legend>Tempo</legend>
+        <label><input type="checkbox" id="tempoIncludesGroove" checked> MIDI tempo includes tempo and groove</label>
+        <div class="hint">Checked: the MIDI tempo is adjusted by the default groove. Unchecked: use the LSDJ project tempo directly and let the groove determine note lengths.</div>
+      </fieldset>
+
+      <fieldset class="playback-rules">
+        <legend>Playback expansion</legend>
+        <label><input type="checkbox" id="cArps" checked> Expand C chord arpeggios</label>
+        <label><input type="checkbox" id="cPolyphony"> Enable polyphony for C commands</label>
+        <label><input type="checkbox" id="tablePolyphony"> Enable polyphony for arp tables</label>
+        <label><input type="checkbox" id="tableTransposes" checked> Apply table transposes</label>
+        <label><input type="checkbox" id="rRetriggers" checked> Expand R retriggers</label>
+        <div class="hint">Use the <strong>C</strong>, <strong>Table</strong>, and <strong>R</strong> columns in the instrument table to choose which instruments are expanded. Polyphonic C plays chord tones simultaneously instead of arpeggiating them. Arp-table polyphony expands the transpose pattern of a looping arp table into simultaneous voices, whether the table is assigned to the instrument or started from the command column. It is ignored for KIT instruments and the noise channel. Pulse/wave default C/Table on; kit/noise default C/Table off; R defaults on for everything except speech. These options can greatly increase the MIDI note count.</div>
+      </fieldset>
+
+      <fieldset class="program-change-rules">
+        <legend>Program changes</legend>
+        <label><input type="checkbox" id="insertProgramChange"> Insert program change at start of song</label>
+        <div class="hint">Adds one GM program change at 0:00 to each MIDI channel track except channel 10. Choose each channel's instrument in the Channel overview below.</div>
+      </fieldset>
+
+      <fieldset class="preset-buttons">
+        <legend>Presets</legend>
+        <button type="button" data-preset="default">LSDJ default (1-4)</button>
+        <button type="button" data-preset="kits">Kits &rarr; 10</button>
+        <button type="button" data-preset="drums">Drums &rarr; 10</button>
+        <br>
+        <button type="button" data-preset="clear">Clear channel overrides</button>
+        <div class="hint">Your mapping is saved automatically in this browser for each song.</div>
+        <div id="mappingSaveStatus" class="hint"></div>
+      </fieldset>
+    </div>
+
+    <h3>Channel overview</h3>
+    <div id="channelOverview" class="channel-overview"></div>
+
+    <h3>Instruments</h3>
+    <div class="instrument-controls">
+      <label><input type="checkbox" id="usedOnly" checked> Used only</label>
+      <label><input type="checkbox" id="separateBySource"> Separate by source</label>
+      <button type="button" id="resetExpansion">Reset expansion choices</button>
+      <span id="instrumentCount" class="hint"></span>
+    </div>
+    <div class="instrument-table-wrap">
+      <table class="instrument-table">
+        <thead>
+          <tr>
+            <th class="sort-header" data-sort="id" title="Sort by ID">ID</th>
+            <th class="sort-header" data-sort="type" title="Sort by type">Type</th>
+            <th class="sort-header" data-sort="name" title="Sort by name">Name</th>
+            <th class="sort-header" data-sort="source" title="Sort by source">Source</th>
+            <th class="sort-header" data-sort="notes" title="Sort by note count">Notes</th>
+            <th class="expand-header" data-kind="cArps"
+                title="Click to select all or none for this column">C arp</th>
+            <th class="expand-header" data-kind="tableTransposes"
+                title="Click to select all or none for this column">Table</th>
+            <th class="expand-header" data-kind="rRetriggers"
+                title="Click to select all or none for this column">R</th>
+            <th>Target channel</th>
+            <th>Clamp to note</th>
+          </tr>
+        </thead>
+        <tbody id="instrumentRows"></tbody>
+      </table>
+    </div>
+
+    <div id="kitSection" class="hidden">
+      <h3>Kits</h3>
+      <p class="hint">Kit samples used by KIT instruments. A kit note selects one sample from each of the instrument's two kit slots; blank note sides and values above the kit's last sample are treated as OFF. Choose a GM drum patch for each used sample.</p>
+      <div class="instrument-table-wrap">
+        <table class="instrument-table kit-table">
+          <thead>
+            <tr>
+              <th>Kit</th>
+              <th>Sample</th>
+              <th>Used by</th>
+              <th>GM drum note</th>
+            </tr>
+          </thead>
+          <tbody id="kitRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="action-buttons">
     <button type="button" id="submit">Convert</button>
+    <button type="button" id="rppExport" class="hidden"
+            title="Download a REAPER project based on the MSGS GM template">Plop into RPP</button>
   </p>
-</form>
 
-<div id="output" class="output"></div>
+  <div id="output" class="output"></div>
 
-<script src="expander.js"></script>
-<script src="lsdsng.js"></script>
+  <script src="msgs-template.js"></script>
+  <script src="expander.js"></script>
+  <script src="lsdsng.js"></script>
 
-<script>
-document.getElementById("submit").addEventListener("click", (event) => {
-  event.preventDefault();
+  <script>
+  (function () {
+    const els = {
+      file: document.getElementById("file"),
+      outputMode: document.getElementById("outputMode"),
+      modeRow: document.getElementById("modeRow"),
+      simpleModeHint: document.getElementById("simpleModeHint"),
+      submit: document.getElementById("submit"),
+      rppExport: document.getElementById("rppExport"),
+      output: document.getElementById("output"),
+      songInfo: document.getElementById("songInfo"),
+      mappingPanel: document.getElementById("mappingPanel"),
+      basePu1: document.getElementById("basePu1"),
+      basePu2: document.getElementById("basePu2"),
+      baseWav: document.getElementById("baseWav"),
+      baseNoi: document.getElementById("baseNoi"),
+      kitsToTen: document.getElementById("kitsToTen"),
+      clampKitDrums: document.getElementById("clampKitDrums"),
+      tempoIncludesGroove: document.getElementById("tempoIncludesGroove"),
+      cArps: document.getElementById("cArps"),
+      cPolyphony: document.getElementById("cPolyphony"),
+      tablePolyphony: document.getElementById("tablePolyphony"),
+      tableTransposes: document.getElementById("tableTransposes"),
+      rRetriggers: document.getElementById("rRetriggers"),
+      insertProgramChange: document.getElementById("insertProgramChange"),
+      resetExpansion: document.getElementById("resetExpansion"),
+      mappingSaveStatus: document.getElementById("mappingSaveStatus"),
+      usedOnly: document.getElementById("usedOnly"),
+      separateBySource: document.getElementById("separateBySource"),
+      instrumentRows: document.getElementById("instrumentRows"),
+      instrumentCount: document.getElementById("instrumentCount"),
+      kitSection: document.getElementById("kitSection"),
+      kitRows: document.getElementById("kitRows"),
+      channelOverview: document.getElementById("channelOverview")
+    };
 
-  const fileInput = document.getElementById("file");
-  const mode = document.getElementById("outputMode").value;
-  const outputDiv = document.getElementById("output");
+    const BASE_SELECTS = {
+      pu1: els.basePu1,
+      pu2: els.basePu2,
+      wav: els.baseWav,
+      noi: els.baseNoi
+    };
+    const TYPE_NAMES = ["PULSE", "WAVE", "KIT", "NOISE", "SPEECH"];
+    const GM_DRUM_NOTES = [
+      [27, "High Q"],
+      [28, "Slap"],
+      [29, "Scratch Push"],
+      [30, "Scratch Pull"],
+      [31, "Sticks"],
+      [32, "Square Click"],
+      [33, "Metronome Click"],
+      [34, "Metronome Bell"],
+      [35, "Acoustic Bass Drum"],
+      [36, "Bass Drum"],
+      [37, "Side Stick"],
+      [38, "Acoustic Snare"],
+      [39, "Hand Clap"],
+      [40, "Electric Snare"],
+      [41, "Low Floor Tom"],
+      [42, "Closed Hi Hat"],
+      [43, "High Floor Tom"],
+      [44, "Pedal Hi-Hat"],
+      [45, "Low Tom"],
+      [46, "Open Hi-Hat"],
+      [47, "Low-Mid Tom"],
+      [48, "Hi Mid Tom"],
+      [49, "Crash Cymbal 1"],
+      [50, "High Tom"],
+      [51, "Ride Cymbal 1"],
+      [52, "Chinese Cymbal"],
+      [53, "Ride Bell"],
+      [54, "Tambourine"],
+      [55, "Splash Cymbal"],
+      [56, "Cowbell"],
+      [57, "Crash Cymbal 2"],
+      [58, "Vibraslap"],
+      [59, "Ride Cymbal 2"],
+      [60, "Hi Bongo"],
+      [61, "Low Bongo"],
+      [62, "Mute Hi Conga"],
+      [63, "Open Hi Conga"],
+      [64, "Low Conga"],
+      [65, "High Timbale"],
+      [66, "Low Timbale"],
+      [67, "High Agogo"],
+      [68, "Low Agogo"],
+      [69, "Cabasa"],
+      [70, "Maracas"],
+      [71, "Short Whistle"],
+      [72, "Long Whistle"],
+      [73, "Short Guiro"],
+      [74, "Long Guiro"],
+      [75, "Claves"],
+      [76, "Hi Wood Block"],
+      [77, "Low Wood Block"],
+      [78, "Mute Cuica"],
+      [79, "Open Cuica"],
+      [80, "Mute Triangle"],
+      [81, "Open Triangle"],
+      [82, "Shaker"],
+      [83, "Jingle Bell"],
+      [84, "Bell Tree"],
+      [85, "Castanets"],
+      [86, "Mute Surdo"],
+      [87, "Open Surdo"],
+    ];
 
-  if (!fileInput.files.length) {
-    alert("Please choose a file.");
-    return;
-  }
+    const GM_PROGRAMS = [
+      "Acoustic Grand Piano",
+      "Bright Acoustic Piano",
+      "Electric Grand Piano",
+      "Honky-tonk Piano",
+      "E. Piano 1",
+      "E. Piano 2",
+      "Harpsichord",
+      "Clavinet",
+      "Celesta",
+      "Glockenspiel",
+      "Music Box",
+      "Vibraphone",
+      "Marimba",
+      "Xylophone",
+      "Tubular-bell",
+      "Santur",
+      "Drawbar Organ",
+      "Percussive Organ",
+      "Rock Organ",
+      "Church Organ",
+      "Reed Organ",
+      "Accordion Fr.",
+      "Harmonica",
+      "Bandoneon",
+      "Nylon-str Guitar",
+      "Steel-str Guitar",
+      "Jazz Guitar",
+      "Clean Guitar",
+      "Muted Guitar",
+      "Overdrive Guitar",
+      "Distortion Guitar",
+      "Guitar Harmonics",
+      "Acoustic Bass",
+      "Fingered Bass",
+      "Picked Bass",
+      "Fretless Bass",
+      "Slap Bass 1",
+      "Slap Bass 2",
+      "Synth Bass 1",
+      "Synth Bass 2",
+      "Violin",
+      "Viola",
+      "Cello",
+      "Contrabass",
+      "Tremolo Strings",
+      "Pizzicato Strings",
+      "Harp",
+      "Timpani",
+      "Strings",
+      "Slow Strings",
+      "Synth Strings 1",
+      "Synth Strings 2",
+      "Choir Aahs",
+      "Voice Oohs",
+      "Synth Vox",
+      "Orchestra Hit",
+      "Trumpet",
+      "Trombone",
+      "Tuba",
+      "Muted Trumpet",
+      "French Horns",
+      "Brass",
+      "Synth Brass 1",
+      "Synth Brass 2",
+      "Soprano Sax",
+      "Alto Sax",
+      "Tenor Sax",
+      "Baritone Sax",
+      "Oboe",
+      "English Horn",
+      "Bassoon",
+      "Clarinet",
+      "Piccolo",
+      "Flute",
+      "Recorder",
+      "Pan Flute",
+      "Bottle Blow",
+      "Shakuhachi",
+      "Whistle",
+      "Ocarina",
+      "Square Wave",
+      "Saw Wave",
+      "Synth Calliope",
+      "Chiffer Lead",
+      "Charang",
+      "Solo Vox",
+      "5th Saw Wave",
+      "Bass 'n' Lead",
+      "Fantasia",
+      "Warm Pad",
+      "Polysynth",
+      "Space Voice",
+      "Bowed Glass",
+      "Metal Pad",
+      "Halo Pad",
+      "Sweep Pad",
+      "Ice Rain",
+      "Soundtrack",
+      "Crystal",
+      "Atmosphere",
+      "Brightness",
+      "Goblin",
+      "Echo Drops",
+      "Star Theme",
+      "Sitar",
+      "Banjo",
+      "Shamisen",
+      "Koto",
+      "Kalimba",
+      "Bagpipe",
+      "Fiddle",
+      "Shanai",
+      "Tinkle Bell",
+      "Agogo",
+      "Steel Drums",
+      "Woodblock",
+      "Taiko",
+      "Melo. Tom",
+      "Synth Drum",
+      "Reverse Cymbal",
+      "Guitar Fret Noise",
+      "Breath Noise",
+      "Seashore",
+      "Bird",
+      "Telephone",
+      "Helicopter",
+      "Applause",
+      "Gun Shot"
+    ];
 
-  const file = fileInput.files[0];
-  const reader = new FileReader();
 
-  reader.onload = e => {
-    const arrayBuffer = e.target.result;
-    const bytes = new Uint8Array(arrayBuffer);
+    const MAPPING_STORAGE_KEY = "lsdj-to-midi.mappings.v2";
+    const LEGACY_MAPPING_STORAGE_KEY = "lsdj-to-midi.mapping.v1";
 
-    let parsed;
-    try {
-      parsed = window.lsdsng.unpack(bytes);
-    } catch (err) {
-      outputDiv.textContent = "Error: " + err;
-      return;
+    let parsedSong = null;
+    let songAnalysis = null;
+    let fileName = "";
+    let currentSongKey = "";
+    let converterMode = "simple";
+    let instrumentSort = { key: "id", direction: "asc" };
+    const SOURCE_SORT_INDEX = { pu1: 1, pu2: 2, wav: 3, noi: 4 };
+    const mappingStore = loadMappingStore();
+    let mapping = mappingStore.last
+      ? sanitizeMapping(mappingStore.last)
+      : defaultMapping();
+
+    function defaultMapping() {
+      return {
+        baseChannels: { pu1: 1, pu2: 2, wav: 3, noi: 10 },
+        instrumentChannels: {},
+        kitsToTen: true,
+        clampKitDrums: true,
+        tempoIncludesGroove: true,
+        cArps: true,
+        cPolyphony: false,
+        tablePolyphony: false,
+        tableTransposes: true,
+        rRetriggers: true,
+        insertProgramChange: false,
+        channelPrograms: {},
+        separateBySource: false,
+        instrumentSources: {},
+        instrumentExpansion: {},
+        clampNotes: {},
+        kitMappings: {}
+      };
     }
 
-    if (mode === "html") {
-      outputDiv.innerHTML = window.lsdsng.makeHTML(parsed);
+    function simpleMapping() {
+      const result = defaultMapping();
+      result.baseChannels = { pu1: 1, pu2: 2, wav: 3, noi: 4 };
+      result.instrumentChannels = {};
+      result.kitsToTen = false;
+      result.clampKitDrums = true;
+      result.tempoIncludesGroove = true;
+      result.cArps = false;
+      result.cPolyphony = false;
+      result.tablePolyphony = false;
+      result.tableTransposes = false;
+      result.rRetriggers = false;
+      result.insertProgramChange = false;
+      result.channelPrograms = {};
+      result.separateBySource = false;
+      result.instrumentSources = {};
+      result.instrumentExpansion = {};
+      result.clampNotes = {};
+      result.kitMappings = {};
+      result.updateRppPrograms = false;
+      return result;
     }
 
-    else if (mode === "json") {
-      outputDiv.textContent = JSON.stringify(parsed, null, 2);
+    function activeMapping() {
+      return converterMode === "advanced" ? mapping : simpleMapping();
     }
 
-    else if (mode === "midi") {
-      const midiBytes = window.lsdsng.makeMIDI(parsed);
-      const blob = new Blob([midiBytes], { type: "audio/midi" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+    function isPlainObject(value) {
+      return value != null && typeof value === "object" && !Array.isArray(value);
+    }
 
-      let safeName = "";
-      for (let i = 0; i < parsed.name.length; i++) {
-        const ch = String.fromCharCode(parsed.name[i]);
-        safeName += /[A-Z0-9]/.test(ch) ? ch : "x";
+    function validChannel(value) {
+      const channel = Number(value);
+      return Number.isInteger(channel) && channel >= 1 && channel <= 16
+        ? channel
+        : null;
+    }
+
+    function validInstrumentIndex(value) {
+      const index = Number(value);
+      return Number.isInteger(index) && index >= 0 ? index : null;
+    }
+
+    function copyBooleanFlags(source, keys) {
+      const flags = {};
+      for (let i = 0; i < keys.length; i++) {
+        const key = keys[i];
+        if (typeof source[key] === "boolean") {
+          flags[key] = source[key];
+        }
       }
-      a.download = safeName + ".mid";
-      a.click();
+      return flags;
     }
-  };
 
-  reader.readAsArrayBuffer(file);
-});
-</script>
+    function copyInstrumentChannels(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const index = validInstrumentIndex(key);
+        if (index == null) continue;
+        if (value[key] === "mute") {
+          result[index] = "mute";
+        } else {
+          const channel = validChannel(value[key]);
+          if (channel != null) result[index] = channel;
+        }
+      }
+      return result;
+    }
 
+    function copyInstrumentExpansion(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const index = validInstrumentIndex(key);
+        if (index == null || !isPlainObject(value[key])) continue;
+        const flags = copyBooleanFlags(value[key], [
+          "cArps",
+          "tableTransposes",
+          "rRetriggers"
+        ]);
+        if (Object.keys(flags).length) result[index] = flags;
+      }
+      return result;
+    }
+
+    function copyClampNotes(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const index = validInstrumentIndex(key);
+        if (index == null) continue;
+        if (value[key] === "kit") {
+          result[index] = "kit";
+          continue;
+        }
+        const note = Number(value[key]);
+        if (Number.isInteger(note) && note >= 0 && note <= 127) {
+          result[index] = note;
+        }
+      }
+      return result;
+    }
+
+    function copyKitMappings(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const match = String(key).match(/^(\d+):(\d+)$/);
+        if (!match) continue;
+        const kit = Number(match[1]);
+        const sample = Number(match[2]);
+        if (
+          !Number.isInteger(kit) || kit < 0 || kit > 63 ||
+          !Number.isInteger(sample) || sample < 0 || sample > 15
+        ) {
+          continue;
+        }
+        if (value[key] === -1) {
+          result[kit + ":" + sample] = -1;
+          continue;
+        }
+        const note = Number(value[key]);
+        if (Number.isInteger(note) && note >= 0 && note <= 127) {
+          result[kit + ":" + sample] = note;
+        }
+      }
+      return result;
+    }
+
+    function copyChannelPrograms(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const channel = validChannel(key);
+        const program = Number(value[key]);
+        if (
+          channel != null &&
+          Number.isInteger(program) &&
+          program >= 0 &&
+          program <= 127
+        ) {
+          result[channel] = program;
+        }
+      }
+      return result;
+    }
+
+    function copyInstrumentSources(value) {
+      const result = {};
+      if (!isPlainObject(value)) return result;
+      const sourceNames = ["pu1", "pu2", "wav", "noi"];
+      for (const key in value) {
+        if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+        const index = validInstrumentIndex(key);
+        if (index == null || !isPlainObject(value[key])) continue;
+        const bySource = value[key];
+        const cleanInstrument = {};
+        for (let i = 0; i < sourceNames.length; i++) {
+          const source = sourceNames[i];
+          const setting = bySource[source];
+          if (!isPlainObject(setting)) continue;
+          let channel = "auto";
+          if (setting.channel === "mute") {
+            channel = "mute";
+          } else if (setting.channel !== "auto") {
+            const explicit = validChannel(setting.channel);
+            if (explicit != null) channel = explicit;
+          }
+          const cleanSetting = { channel: channel };
+          const flags = copyBooleanFlags(setting, [
+            "cArps",
+            "tableTransposes",
+            "rRetriggers"
+          ]);
+          for (const flag in flags) cleanSetting[flag] = flags[flag];
+          if (setting.clampNote == null) {
+            cleanSetting.clampNote = null;
+          } else if (setting.clampNote === "kit") {
+            cleanSetting.clampNote = "kit";
+          } else {
+            const note = Number(setting.clampNote);
+            cleanSetting.clampNote =
+              Number.isInteger(note) && note >= 0 && note <= 127 ? note : null;
+          }
+          cleanInstrument[source] = cleanSetting;
+        }
+        if (Object.keys(cleanInstrument).length) {
+          result[index] = cleanInstrument;
+        }
+      }
+      return result;
+    }
+
+    function sanitizeMapping(value) {
+      const clean = defaultMapping();
+      if (!isPlainObject(value)) return clean;
+
+      if (isPlainObject(value.baseChannels)) {
+        const sourceNames = ["pu1", "pu2", "wav", "noi"];
+        for (let i = 0; i < sourceNames.length; i++) {
+          const source = sourceNames[i];
+          const channel = validChannel(value.baseChannels[source]);
+          if (channel != null) clean.baseChannels[source] = channel;
+        }
+      }
+
+      if (value.noiseToTen === true) {
+        clean.baseChannels.noi = 10;
+      }
+
+      clean.instrumentChannels = copyInstrumentChannels(value.instrumentChannels);
+      clean.channelPrograms = copyChannelPrograms(value.channelPrograms);
+      clean.instrumentExpansion = copyInstrumentExpansion(
+        value.instrumentExpansion
+      );
+      clean.clampNotes = copyClampNotes(value.clampNotes);
+      clean.kitMappings = copyKitMappings(value.kitMappings);
+      clean.instrumentSources = copyInstrumentSources(value.instrumentSources);
+
+      const booleanKeys = [
+        "kitsToTen",
+        "clampKitDrums",
+        "tempoIncludesGroove",
+        "cArps",
+        "cPolyphony",
+        "tablePolyphony",
+        "tableTransposes",
+        "rRetriggers",
+        "insertProgramChange",
+        "separateBySource"
+      ];
+      for (let i = 0; i < booleanKeys.length; i++) {
+        const key = booleanKeys[i];
+        if (typeof value[key] === "boolean") clean[key] = value[key];
+      }
+
+      return clean;
+    }
+
+    function loadMappingStore() {
+      const store = { last: null, songs: {} };
+      try {
+        const raw = window.localStorage.getItem(MAPPING_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isPlainObject(parsed)) {
+            if (isPlainObject(parsed.songs)) {
+              store.songs = parsed.songs;
+            }
+            if (isPlainObject(parsed.last)) {
+              store.last = parsed.last;
+            } else if (isPlainObject(parsed.baseChannels)) {
+              // Migrate the old single-mapping format.
+              store.last = parsed;
+            }
+          }
+        }
+
+        if (!store.last) {
+          const legacy = window.localStorage.getItem(
+            LEGACY_MAPPING_STORAGE_KEY
+          );
+          if (legacy) {
+            const parsed = JSON.parse(legacy);
+            if (isPlainObject(parsed)) {
+              store.last = parsed;
+            }
+          }
+        }
+      } catch (err) {
+        // Local storage can be unavailable (private mode, file URLs, etc.).
+      }
+      return store;
+    }
+
+    function currentSongLabel() {
+      const nameBytes = parsedSong && parsedSong.name ? parsedSong.name : [];
+      const rawName = String.fromCharCode.apply(null, nameBytes)
+        .replace(/\0/g, "")
+        .trim();
+      if (rawName && fileName) return rawName + " (" + fileName + ")";
+      return fileName || rawName || "this song";
+    }
+
+    function songKeyFor(name, song) {
+      const base = String(name || "")
+        .replace(/\.[^.]+$/, "")
+        .trim()
+        .toLowerCase();
+      if (base) return "song:" + base;
+      const nameBytes = song && song.name ? song.name : [];
+      const rawName = String.fromCharCode.apply(null, nameBytes)
+        .replace(/\0/g, "")
+        .trim()
+        .toLowerCase();
+      return "song:" + (rawName || "untitled");
+    }
+
+    function loadSongMapping(key) {
+      const stored = mappingStore.songs[key];
+      return isPlainObject(stored) ? sanitizeMapping(stored) : null;
+    }
+
+    function saveMapping() {
+      try {
+        const copy = Object.assign({}, mapping);
+        delete copy.programNames;
+        delete copy.drumNoteNames;
+        const stored = JSON.parse(JSON.stringify(copy));
+        mappingStore.last = stored;
+        if (currentSongKey) {
+          mappingStore.songs[currentSongKey] = stored;
+        }
+        window.localStorage.setItem(
+          MAPPING_STORAGE_KEY,
+          JSON.stringify(mappingStore)
+        );
+        if (currentSongKey && els.mappingSaveStatus) {
+          els.mappingSaveStatus.textContent =
+            "Mapping saved for " + currentSongLabel() + ".";
+        }
+      } catch (err) {
+        if (els.mappingSaveStatus) {
+          els.mappingSaveStatus.textContent =
+            "Could not save the mapping in this browser.";
+        }
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fillBaseSelect(select) {
+      select.innerHTML = "";
+      for (let i = 1; i <= 16; i++) {
+        const option = document.createElement("option");
+        option.value = String(i);
+        option.textContent = i === 10 ? "10 (GM drums)" : String(i);
+        select.appendChild(option);
+      }
+    }
+
+    function typeClassName(type) {
+      return "type-" + (TYPE_NAMES[type] || "UNKNOWN");
+    }
+
+    function defaultSourcesForType(type) {
+      if (type === 0) return ["pu1", "pu2"];
+      if (type === 1 || type === 2 || type === 4) return ["wav"];
+      if (type === 3) return ["noi"];
+      return ["pu1"];
+    }
+
+    function defaultExpansionForType(type) {
+      const melodic = type === 0 || type === 1;
+      const retrig =
+        type === 0 || type === 1 || type === 2 || type === 3;
+      return {
+        cArps: melodic,
+        tableTransposes: melodic,
+        rRetriggers: retrig
+      };
+    }
+
+    function expansionForInstrument(info) {
+      const defaults = defaultExpansionForType(info.type);
+      const override = (mapping.instrumentExpansion || {})[info.index];
+      return {
+        cArps: override && override.cArps != null ? override.cArps : defaults.cArps,
+        tableTransposes:
+          override && override.tableTransposes != null
+            ? override.tableTransposes
+            : defaults.tableTransposes,
+        rRetriggers:
+          override && override.rRetriggers != null
+            ? override.rRetriggers
+            : defaults.rRetriggers
+      };
+    }
+
+    function autoChannelFor(source, info) {
+      if (mapping.kitsToTen && info.type === 2) return 10;
+      return mapping.baseChannels[source] || (source === "noi" ? 10 : 4);
+    }
+
+    function autoChannelsFor(info) {
+      const usedSources = Object.keys(info.sourceCounts);
+      const sources = usedSources.length ? usedSources : defaultSourcesForType(info.type);
+      const channels = [];
+      for (let i = 0; i < sources.length; i++) {
+        const channel = autoChannelFor(sources[i], info);
+        if (channels.indexOf(channel) === -1) channels.push(channel);
+      }
+      channels.sort(function (a, b) { return a - b; });
+      return channels;
+    }
+
+    function resolvedChannelsFor(info) {
+      const override = mapping.instrumentChannels[info.index];
+      if (override === "mute") return [];
+      if (typeof override === "number") return [override];
+      return autoChannelsFor(info);
+    }
+
+    function targetForSource(info, source) {
+      const override = mapping.instrumentChannels[info.index];
+      if (override === "mute") return null;
+      if (typeof override === "number") return override;
+      return autoChannelFor(source, info);
+    }
+
+    function channelRole(channel) {
+      if (channel === 10) return "GM drums";
+      const names = { pu1: "PU1", pu2: "PU2", wav: "WAV", noi: "NOI" };
+      const roles = [];
+      ["pu1", "pu2", "wav", "noi"].forEach(function (source) {
+        if (mapping.baseChannels[source] === channel) {
+          roles.push(names[source]);
+        }
+      });
+      return roles.length ? roles.join("+") + " base" : "";
+    }
+
+    function renderSongInfo() {
+      const rawName = String.fromCharCode.apply(null, parsedSong.name).replace(/\0/g, "").trim();
+      const name = rawName || fileName.replace(/\.[^.]+$/, "") || "Untitled";
+      els.songInfo.innerHTML =
+        "<strong>" + escapeHtml(name) + "</strong> " +
+        '<span class="hint">tempo ' + parsedSong.tempo +
+        " &middot; format v" + parsedSong.version +
+        " &middot; " + songAnalysis.notes.length + " notes</span>";
+      els.songInfo.classList.remove("hidden");
+    }
+
+    function renderMapping() {
+      if (!parsedSong || !songAnalysis) return;
+      els.basePu1.value = String(mapping.baseChannels.pu1);
+      els.basePu2.value = String(mapping.baseChannels.pu2);
+      els.baseWav.value = String(mapping.baseChannels.wav);
+      els.baseNoi.value = String(mapping.baseChannels.noi);
+      els.kitsToTen.checked = mapping.kitsToTen;
+      els.clampKitDrums.checked = mapping.clampKitDrums;
+      els.tempoIncludesGroove.checked = mapping.tempoIncludesGroove;
+      els.cArps.checked = mapping.cArps;
+      els.cPolyphony.checked = mapping.cPolyphony;
+      els.cPolyphony.disabled = !mapping.cArps;
+      els.tablePolyphony.checked = mapping.tablePolyphony;
+      els.tablePolyphony.disabled = !mapping.tableTransposes;
+      els.tableTransposes.checked = mapping.tableTransposes;
+      els.rRetriggers.checked = mapping.rRetriggers;
+      els.insertProgramChange.checked = mapping.insertProgramChange;
+      els.separateBySource.checked = mapping.separateBySource;
+      renderInstrumentRows();
+      renderKitRows();
+      renderChannelOverview();
+    }
+
+    function channelLabel(channel) {
+      if (channel === 10) {
+        return "10 (GM drums)";
+      }
+      if (mapping.insertProgramChange) {
+        const program = Number(mapping.channelPrograms[channel] || 0);
+        return channel + ": " +
+          (GM_PROGRAMS[program] || ("Program " + program));
+      }
+      return String(channel);
+    }
+
+    function channelOptions(selected) {
+      let html = "";
+      for (let i = 1; i <= 16; i++) {
+        html += '<option value="' + i + '"' +
+          (selected === String(i) ? " selected" : "") + ">" +
+          escapeHtml(channelLabel(i)) + "</option>";
+      }
+      return html;
+    }
+
+    function expansionCell(info, kind, enabled, checked, title, hasFeature, source) {
+      if (!hasFeature) {
+        return '<td class="expand-cell"><span class="hint">\u2014</span></td>';
+      }
+      const sourceAttr = source ? ' data-source="' + source + '"' : "";
+      return '<td class="expand-cell"><input type="checkbox" class="expand-toggle" data-index="' +
+        info.index + '" data-kind="' + kind + '"' + sourceAttr +
+        ' title="' + escapeHtml(title) + '"' +
+        (checked ? " checked" : "") +
+        (enabled ? "" : " disabled") + "></td>";
+    }
+
+    function infoForIndex(index) {
+      for (let i = 0; i < songAnalysis.instruments.length; i++) {
+        const info = songAnalysis.instruments[i];
+        if (info.index === index) return info;
+      }
+      return null;
+    }
+
+    function ensureSourceSetting(info, source) {
+      if (!mapping.instrumentSources) {
+        mapping.instrumentSources = {};
+      }
+      if (!mapping.instrumentSources[info.index]) {
+        mapping.instrumentSources[info.index] = {};
+      }
+      const byInstrument = mapping.instrumentSources[info.index];
+      let setting = byInstrument[source];
+      if (!isPlainObject(setting)) {
+        setting = {};
+        byInstrument[source] = setting;
+      }
+      const expansion = expansionForInstrument(info);
+      const instrumentChannel = mapping.instrumentChannels[info.index];
+      const instrumentClamp = mapping.clampNotes[info.index];
+      if (setting.channel == null) {
+        setting.channel =
+          instrumentChannel != null ? instrumentChannel : "auto";
+      }
+      if (setting.cArps == null) setting.cArps = expansion.cArps;
+      if (setting.tableTransposes == null) {
+        setting.tableTransposes = expansion.tableTransposes;
+      }
+      if (setting.rRetriggers == null) {
+        setting.rRetriggers = expansion.rRetriggers;
+      }
+      if (!Object.prototype.hasOwnProperty.call(setting, "clampNote")) {
+        setting.clampNote = instrumentClamp != null ? instrumentClamp : null;
+      }
+      return setting;
+    }
+
+    function sourceTargetChannel(info, source) {
+      const setting = ensureSourceSetting(info, source);
+      if (setting.channel === "mute") return null;
+      if (typeof setting.channel === "number") return setting.channel;
+      return autoChannelFor(source, info);
+    }
+
+    function sourceExpansion(info, source) {
+      const setting = ensureSourceSetting(info, source);
+      return {
+        cArps: setting.cArps,
+        tableTransposes: setting.tableTransposes,
+        rRetriggers: setting.rRetriggers
+      };
+    }
+
+    function entrySourceRank(entry) {
+      if (entry.source) {
+        return SOURCE_SORT_INDEX[entry.source] || 99;
+      }
+      const sources = Object.keys(entry.info.sourceCounts);
+      if (!sources.length) return 99;
+      let rank = 99;
+      for (let i = 0; i < sources.length; i++) {
+        const sourceRank = SOURCE_SORT_INDEX[sources[i]] || 99;
+        if (sourceRank < rank) rank = sourceRank;
+      }
+      return rank;
+    }
+
+    function compareInstrumentEntries(a, b) {
+      let result = 0;
+      if (instrumentSort.key === "id") {
+        result = a.info.index - b.info.index;
+      } else if (instrumentSort.key === "type") {
+        result = a.info.type - b.info.type;
+      } else if (instrumentSort.key === "name") {
+        result = String(a.info.name || "(unnamed)").localeCompare(
+          String(b.info.name || "(unnamed)"),
+          undefined,
+          { sensitivity: "base", numeric: true }
+        );
+      } else if (instrumentSort.key === "source") {
+        result = entrySourceRank(a) - entrySourceRank(b);
+      } else if (instrumentSort.key === "notes") {
+        result = a.noteCount - b.noteCount;
+      }
+
+      if (result === 0) {
+        result = a.info.index - b.info.index;
+      }
+      if (result === 0) {
+        result = entrySourceRank(a) - entrySourceRank(b);
+      }
+      return instrumentSort.direction === "asc" ? result : -result;
+    }
+
+    function updateSortHeaders() {
+      const headers = document.querySelectorAll("th.sort-header");
+      for (let i = 0; i < headers.length; i++) {
+        const header = headers[i];
+        const active = header.dataset.sort === instrumentSort.key;
+        header.classList.toggle("sort-asc", active && instrumentSort.direction === "asc");
+        header.classList.toggle("sort-desc", active && instrumentSort.direction === "desc");
+        header.setAttribute(
+          "aria-sort",
+          active
+            ? (instrumentSort.direction === "asc" ? "ascending" : "descending")
+            : "none"
+        );
+      }
+    }
+
+    function toggleInstrumentSort(key) {
+      if (instrumentSort.key === key) {
+        instrumentSort.direction =
+          instrumentSort.direction === "asc" ? "desc" : "asc";
+      } else {
+        instrumentSort.key = key;
+        instrumentSort.direction = "asc";
+      }
+      renderInstrumentRows();
+    }
+
+    function renderInstrumentRows() {
+      if (!songAnalysis) return;
+      const usedOnly = els.usedOnly.checked;
+      const entries = [];
+
+      for (let i = 0; i < songAnalysis.instruments.length; i++) {
+        const info = songAnalysis.instruments[i];
+        if (usedOnly && info.noteCount === 0) continue;
+
+        if (mapping.separateBySource) {
+          const sources = ["pu1", "pu2", "wav", "noi"].filter(function (source) {
+            return info.sourceCounts[source] > 0;
+          });
+          if (sources.length) {
+            for (let s = 0; s < sources.length; s++) {
+              entries.push({
+                info: info,
+                source: sources[s],
+                noteCount: info.sourceCounts[sources[s]]
+              });
+            }
+          } else {
+            entries.push({ info: info, source: null, noteCount: 0 });
+          }
+        } else {
+          entries.push({
+            info: info,
+            source: null,
+            noteCount: info.noteCount
+          });
+        }
+      }
+
+      entries.sort(compareInstrumentEntries);
+
+      const rows = [];
+      for (let e = 0; e < entries.length; e++) {
+        const entry = entries[e];
+        const info = entry.info;
+        const source = entry.source;
+        const separate = source != null;
+        const expansion = separate
+          ? sourceExpansion(info, source)
+          : expansionForInstrument(info);
+
+        let value;
+        let autoLabel;
+        if (separate) {
+          const setting = ensureSourceSetting(info, source);
+          value = String(setting.channel);
+          const autoChannel = autoChannelFor(source, info);
+          autoLabel = "Auto \u2192 " +
+            (mapping.insertProgramChange
+              ? channelLabel(autoChannel)
+              : String(autoChannel));
+        } else {
+          const hasOverride = Object.prototype.hasOwnProperty.call(
+            mapping.instrumentChannels,
+            info.index
+          );
+          value = hasOverride
+            ? String(mapping.instrumentChannels[info.index])
+            : "auto";
+          const autoChannels = autoChannelsFor(info);
+          autoLabel = autoChannels.length
+            ? "Auto \u2192 " + autoChannels.map(function (channel) {
+                return mapping.insertProgramChange
+                  ? channelLabel(channel)
+                  : String(channel);
+              }).join("/")
+            : "Auto";
+        }
+
+        const sourceNames = Object.keys(info.sourceCounts);
+        const sourceText = separate
+          ? source
+          : (sourceNames.length ? sourceNames.join(" ") : "\u2014");
+        const typeName = TYPE_NAMES[info.type] || "UNKNOWN";
+        const name = info.name || "(unnamed)";
+        const hasCArps = separate
+          ? !!(info.sourceHasCArps && info.sourceHasCArps[source])
+          : !!info.hasCArps;
+        const hasTable = separate
+          ? !!(info.sourceHasTable && info.sourceHasTable[source])
+          : !!info.hasTable;
+        const hasR = separate
+          ? !!(info.sourceHasR && info.sourceHasR[source])
+          : !!info.hasR;
+        const targetChannels = separate
+          ? (sourceTargetChannel(info, source) === 10 ? [10] : [])
+          : resolvedChannelsFor(info);
+        const showClamp = targetChannels.indexOf(10) !== -1;
+        const clampValue = separate
+          ? ensureSourceSetting(info, source).clampNote
+          : mapping.clampNotes[info.index];
+        let clampOptions = '<option value="">(none)</option>';
+        if (showClamp && info.type === 2) {
+          clampOptions += '<option value="kit"' +
+            (clampValue === "kit" ? " selected" : "") +
+            ">Use kit mapping</option>";
+        }
+        if (showClamp) {
+          for (let c = 0; c < GM_DRUM_NOTES.length; c++) {
+            const drumNote = GM_DRUM_NOTES[c];
+            clampOptions +=
+              '<option value="' + drumNote[0] + '"' +
+              (clampValue === drumNote[0] ? " selected" : "") + ">" +
+              drumNote[0] + " " + escapeHtml(drumNote[1]) +
+              "</option>";
+          }
+        }
+        const sourceAttr = separate ? ' data-source="' + source + '"' : "";
+
+        rows.push(
+          "<tr" + (value === "mute" ? ' class="muted-row"' : "") + ">" +
+            "<td><code>I" + info.hex + "</code></td>" +
+            '<td><span class="badge ' + typeClassName(info.type) + '">' +
+              typeName + "</span></td>" +
+            "<td>" + escapeHtml(name) + "</td>" +
+            "<td>" + escapeHtml(sourceText) + "</td>" +
+            "<td>" + entry.noteCount + "</td>" +
+            expansionCell(info, "cArps", mapping.cArps, expansion.cArps,
+              "Expand C chord arpeggios for this instrument", hasCArps, source) +
+            expansionCell(info, "tableTransposes", mapping.tableTransposes,
+              expansion.tableTransposes, "Apply table transposes for this instrument",
+              hasTable, source) +
+            expansionCell(info, "rRetriggers", mapping.rRetriggers,
+              expansion.rRetriggers, "Expand R retriggers for this instrument",
+              hasR, source) +
+            '<td><select class="target-select" data-index="' + info.index + '"' +
+              sourceAttr + '>' +
+              '<option value="auto"' + (value === "auto" ? " selected" : "") + ">" +
+                escapeHtml(autoLabel) + "</option>" +
+              channelOptions(value) +
+              '<option value="mute"' + (value === "mute" ? " selected" : "") +
+                ">Mute</option>" +
+            "</select></td>" +
+            "<td>" +
+              (showClamp
+                ? '<select class="clamp-select" data-index="' + info.index + '"' +
+                  sourceAttr + ">" + clampOptions + "</select>"
+                : '<span class="hint">\u2014</span>') +
+            "</td>" +
+          "</tr>"
+        );
+      }
+
+      els.instrumentRows.innerHTML = rows.join("");
+      els.instrumentCount.textContent = mapping.separateBySource
+        ? entries.length + " source rows"
+        : entries.length + " of " +
+          songAnalysis.instruments.length + " instruments shown";
+      updateSortHeaders();
+    }
+
+    function toggleExpansionColumn(kind) {
+      const enabled =
+        kind === "cArps" ? mapping.cArps :
+        kind === "tableTransposes" ? mapping.tableTransposes :
+        kind === "rRetriggers" ? mapping.rRetriggers : false;
+      if (!enabled) return;
+
+      const inputs = Array.prototype.slice.call(
+        els.instrumentRows.querySelectorAll(
+          'input.expand-toggle[data-kind="' + kind + '"]'
+        )
+      );
+      if (!inputs.length) return;
+
+      const target = !inputs.every(function (input) { return input.checked; });
+      for (let i = 0; i < inputs.length; i++) {
+        const index = Number(inputs[i].dataset.index);
+        const source = inputs[i].dataset.source;
+        if (mapping.separateBySource && source) {
+          const info = infoForIndex(index);
+          if (!info) continue;
+          const setting = ensureSourceSetting(info, source);
+          setting[kind] = target;
+        } else {
+          if (!mapping.instrumentExpansion[index]) {
+            mapping.instrumentExpansion[index] = {};
+          }
+          mapping.instrumentExpansion[index][kind] = target;
+        }
+      }
+      renderInstrumentRows();
+    }
+
+    function collectUsedKitSamples() {
+      if (!parsedSong || !songAnalysis) return [];
+      const entries = new Map();
+      for (let i = 0; i < songAnalysis.notes.length; i++) {
+        const note = songAnalysis.notes[i];
+        const info = infoForIndex(note.instrument);
+        if (!info || info.type !== 2 || !note.note) continue;
+        const params = parsedSong.instruments.params[note.instrument];
+        if (!params) continue;
+        const kit1 = params[2] & 0x3f;
+        const kit2 = params[9] & 0x3f;
+        const rawNote = note.rawNote != null ? note.rawNote : note.note;
+        const high = (rawNote >> 4) & 0x0f;
+        const low = rawNote & 0x0f;
+        const seen = {};
+
+        function addSample(kit, sample) {
+          if (sample < 0) return;
+          const sampleKey = kit + ":" + sample;
+          if (seen[sampleKey]) return;
+          seen[sampleKey] = true;
+          const sampleInfo = window.lsdsng.kitSampleInfo(
+            parsedSong,
+            kit,
+            sample
+          );
+          if (sampleInfo.off || sampleInfo.unused) return;
+          let entry = entries.get(sampleKey);
+          if (!entry) {
+            entry = {
+              key: sampleKey,
+              kit: kit,
+              sample: sample,
+              name: sampleInfo.name,
+              defaultNote: sampleInfo.defaultNote,
+              count: 0,
+              instruments: {}
+            };
+            entries.set(sampleKey, entry);
+          }
+          entry.count += 1;
+          entry.instruments[note.instrument] =
+            (entry.instruments[note.instrument] || 0) + 1;
+        }
+
+        addSample(kit1, high > 0 ? high - 1 : -1);
+        addSample(kit2, low > 0 ? low - 1 : -1);
+      }
+
+      return Array.from(entries.values()).sort(function (a, b) {
+        return a.kit - b.kit || a.sample - b.sample;
+      });
+    }
+
+    function renderKitRows() {
+      if (!els.kitSection || !els.kitRows) return;
+      if (!parsedSong || !songAnalysis) {
+        els.kitSection.classList.add("hidden");
+        els.kitRows.innerHTML = "";
+        return;
+      }
+
+      const entries = collectUsedKitSamples();
+      els.kitSection.classList.toggle("hidden", entries.length === 0);
+      if (!entries.length) {
+        els.kitRows.innerHTML = "";
+        return;
+      }
+
+      const rows = [];
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const kit = parsedSong.kits.find(function (item) {
+          return item.index === entry.kit;
+        });
+        const kitName = kit
+          ? kit.name
+          : "Kit " + String(entry.kit).padStart(2, "0");
+        const kitLabel = String(entry.kit).padStart(2, "0") + " " + kitName;
+        const sampleLabel = entry.sample.toString(16).toUpperCase() +
+          " " + entry.name;
+        const usedBy = Object.keys(entry.instruments)
+          .map(function (indexText) {
+            const index = Number(indexText);
+            const info = infoForIndex(index);
+            return "I" + (info ? info.hex : indexText) +
+              " ×" + entry.instruments[indexText];
+          })
+          .join(", ");
+
+        const raw = mapping.kitMappings[entry.key];
+        let selected = raw;
+        if (!Object.prototype.hasOwnProperty.call(mapping.kitMappings, entry.key)) {
+          selected = entry.defaultNote;
+        }
+        if (selected == null && raw !== -1) selected = "";
+
+        let options = '<option value=""' +
+          (selected === "" || selected === -1 ? " selected" : "") +
+          ">(none)</option>";
+        for (let n = 0; n < GM_DRUM_NOTES.length; n++) {
+          const drum = GM_DRUM_NOTES[n];
+          options += '<option value="' + drum[0] + '"' +
+            (selected === drum[0] ? " selected" : "") + ">" +
+            drum[0] + " " + escapeHtml(drum[1]) +
+            "</option>";
+        }
+
+        rows.push(
+          "<tr>" +
+            "<td>" + escapeHtml(kitLabel) + "</td>" +
+            "<td>" + escapeHtml(sampleLabel) + "</td>" +
+            "<td>" + escapeHtml(usedBy) + "</td>" +
+            '<td><select class="kit-note-select" data-key="' +
+              entry.key + '">' + options + "</select></td>" +
+          "</tr>"
+        );
+      }
+      els.kitRows.innerHTML = rows.join("");
+    }
+
+    function renderChannelOverview() {
+      if (!songAnalysis) return;
+      const channelNoteCounts = {};
+      const channelChips = {};
+      for (let channel = 1; channel <= 16; channel++) {
+        channelNoteCounts[channel] = 0;
+        channelChips[channel] = [];
+      }
+
+      const sourceOrder = ["pu1", "pu2", "wav", "noi"];
+      for (let i = 0; i < songAnalysis.instruments.length; i++) {
+        const info = songAnalysis.instruments[i];
+        if (!info.noteCount) continue;
+        const sources = sourceOrder.filter(function (source) {
+          return info.sourceCounts[source] > 0;
+        });
+
+        if (mapping.separateBySource) {
+          for (let s = 0; s < sources.length; s++) {
+            const source = sources[s];
+            const target = sourceTargetChannel(info, source);
+            if (target == null) continue;
+            const count = info.sourceCounts[source];
+            channelNoteCounts[target] += count;
+            channelChips[target].push({
+              info: info,
+              sources: [source],
+              count: count
+            });
+          }
+          continue;
+        }
+
+        const byTarget = {};
+        for (let s = 0; s < sources.length; s++) {
+          const source = sources[s];
+          const target = targetForSource(info, source);
+          if (target == null) continue;
+          const count = info.sourceCounts[source];
+          if (!byTarget[target]) {
+            byTarget[target] = { sources: [], count: 0 };
+          }
+          byTarget[target].sources.push(source);
+          byTarget[target].count += count;
+          channelNoteCounts[target] += count;
+        }
+
+        Object.keys(byTarget).forEach(function (targetText) {
+          const target = Number(targetText);
+          channelChips[target].push({
+            info: info,
+            sources: byTarget[targetText].sources,
+            count: byTarget[targetText].count
+          });
+        });
+      }
+
+      const cards = [];
+      for (let channel = 1; channel <= 16; channel++) {
+        const chips = channelChips[channel];
+        const chipHtml = chips.length
+          ? chips.map(function (chip) {
+              return '<span class="chip ' + typeClassName(chip.info.type) + '">' +
+                "I" + chip.info.hex + " " +
+                escapeHtml(chip.info.name || "(unnamed)") +
+                " \u00b7 " + chip.sources.join(" ") +
+                " \u00d7" + chip.count +
+                "</span>";
+            }).join("")
+          : '<span class="hint">\u2014</span>';
+
+        const role = channelRole(channel);
+        let programHtml;
+        if (channel === 10) {
+          programHtml = '<span class="hint channel-program-note">GM Drums - no program change</span>';
+        } else {
+          const selectedProgram = Number(mapping.channelPrograms[channel] || 0);
+          let programOptions = "";
+          for (let p = 0; p < GM_PROGRAMS.length; p++) {
+            programOptions += '<option value="' + p + '"' +
+              (p === selectedProgram ? " selected" : "") + ">" +
+              escapeHtml(GM_PROGRAMS[p]) + "</option>";
+          }
+          const hasChannelNotes = (channelNoteCounts[channel] || 0) > 0;
+          const programDisabled =
+            !mapping.insertProgramChange || !hasChannelNotes;
+          programHtml = '<select class="channel-program-select" data-channel="' +
+            channel + '"' + (programDisabled ? " disabled" : "") +
+            ">" + programOptions + "</select>";
+        }
+
+        const cardEmpty = (channelNoteCounts[channel] || 0) === 0;
+
+        cards.push(
+          '<div class="channel-card' + (cardEmpty ? " empty" : "") + '">' +
+            '<div class="channel-title">Ch ' + channel +
+              (role ? '<span class="role">' + role + "</span>" : "") +
+            "</div>" +
+            programHtml +
+            '<div class="channel-chips">' + chipHtml + "</div>" +
+          "</div>"
+        );
+      }
+      els.channelOverview.innerHTML = cards.join("");
+    }
+
+    function updateMappingVisibility() {
+      const midiOutput = els.outputMode.value === "midi";
+      const advanced = converterMode === "advanced";
+      const showMapping = !!parsedSong && midiOutput && advanced;
+      els.mappingPanel.classList.toggle("hidden", !showMapping);
+      els.modeRow.classList.toggle("hidden", !midiOutput);
+      els.simpleModeHint.classList.toggle(
+        "hidden",
+        !(parsedSong && midiOutput && !advanced)
+      );
+      els.songInfo.classList.toggle("hidden", !parsedSong);
+      els.rppExport.classList.toggle(
+        "hidden",
+        !parsedSong || !midiOutput || !advanced
+      );
+    }
+
+    function resetSourceChannels() {
+      if (!mapping.instrumentSources) return;
+      for (const index in mapping.instrumentSources) {
+        const byInstrument = mapping.instrumentSources[index];
+        for (const source in byInstrument) {
+          byInstrument[source].channel = "auto";
+        }
+      }
+    }
+
+    function setMapping(preset) {
+      const tempoIncludesGroove = mapping.tempoIncludesGroove;
+      const clampKitDrums = mapping.clampKitDrums;
+      const cArps = mapping.cArps;
+      const cPolyphony = mapping.cPolyphony;
+      const tablePolyphony = mapping.tablePolyphony;
+      const tableTransposes = mapping.tableTransposes;
+      const rRetriggers = mapping.rRetriggers;
+      const insertProgramChange = mapping.insertProgramChange;
+      const channelPrograms = mapping.channelPrograms;
+      const separateBySource = mapping.separateBySource;
+      const instrumentSources = mapping.instrumentSources;
+      const instrumentExpansion = mapping.instrumentExpansion;
+      const clampNotes = mapping.clampNotes;
+      const kitMappings = mapping.kitMappings;
+      if (preset === "default") {
+        mapping = {
+          baseChannels: { pu1: 1, pu2: 2, wav: 3, noi: 4 },
+          instrumentChannels: {},
+          kitsToTen: false,
+          clampKitDrums: clampKitDrums,
+          tempoIncludesGroove: tempoIncludesGroove,
+          cArps: cArps,
+          cPolyphony: cPolyphony,
+          tablePolyphony: tablePolyphony,
+          tableTransposes: tableTransposes,
+          rRetriggers: rRetriggers,
+          insertProgramChange: insertProgramChange,
+          channelPrograms: channelPrograms,
+          separateBySource: separateBySource,
+          instrumentSources: instrumentSources,
+          instrumentExpansion: instrumentExpansion,
+          clampNotes: clampNotes,
+          kitMappings: kitMappings
+        };
+      } else if (preset === "kits") {
+        mapping = {
+          baseChannels: { pu1: 1, pu2: 2, wav: 3, noi: 4 },
+          instrumentChannels: {},
+          kitsToTen: true,
+          clampKitDrums: clampKitDrums,
+          tempoIncludesGroove: tempoIncludesGroove,
+          cArps: cArps,
+          cPolyphony: cPolyphony,
+          tablePolyphony: tablePolyphony,
+          tableTransposes: tableTransposes,
+          rRetriggers: rRetriggers,
+          insertProgramChange: insertProgramChange,
+          channelPrograms: channelPrograms,
+          separateBySource: separateBySource,
+          instrumentSources: instrumentSources,
+          instrumentExpansion: instrumentExpansion,
+          clampNotes: clampNotes,
+          kitMappings: kitMappings
+        };
+      } else if (preset === "drums") {
+        mapping = {
+          baseChannels: { pu1: 1, pu2: 2, wav: 3, noi: 10 },
+          instrumentChannels: {},
+          kitsToTen: true,
+          clampKitDrums: clampKitDrums,
+          tempoIncludesGroove: tempoIncludesGroove,
+          cArps: cArps,
+          cPolyphony: cPolyphony,
+          tablePolyphony: tablePolyphony,
+          tableTransposes: tableTransposes,
+          rRetriggers: rRetriggers,
+          insertProgramChange: insertProgramChange,
+          channelPrograms: channelPrograms,
+          separateBySource: separateBySource,
+          instrumentSources: instrumentSources,
+          instrumentExpansion: instrumentExpansion,
+          clampNotes: clampNotes,
+          kitMappings: kitMappings
+        };
+      } else if (preset === "clear") {
+        mapping.instrumentChannels = {};
+      }
+      resetSourceChannels();
+      renderMapping();
+    }
+
+    document.getElementById("uploadForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+
+    fillBaseSelect(els.basePu1);
+    fillBaseSelect(els.basePu2);
+    fillBaseSelect(els.baseWav);
+    fillBaseSelect(els.baseNoi);
+
+    Object.keys(BASE_SELECTS).forEach(function (key) {
+      BASE_SELECTS[key].addEventListener("change", function () {
+        mapping.baseChannels[key] = Number(BASE_SELECTS[key].value);
+        renderInstrumentRows();
+        renderChannelOverview();
+      });
+    });
+
+    els.kitsToTen.addEventListener("change", function () {
+      mapping.kitsToTen = els.kitsToTen.checked;
+      renderInstrumentRows();
+      renderChannelOverview();
+    });
+
+    els.clampKitDrums.addEventListener("change", function () {
+      mapping.clampKitDrums = els.clampKitDrums.checked;
+    });
+
+    els.tempoIncludesGroove.addEventListener("change", function () {
+      mapping.tempoIncludesGroove = els.tempoIncludesGroove.checked;
+    });
+
+    els.cArps.addEventListener("change", function () {
+      mapping.cArps = els.cArps.checked;
+      els.cPolyphony.disabled = !mapping.cArps;
+      renderInstrumentRows();
+    });
+
+    els.cPolyphony.addEventListener("change", function () {
+      mapping.cPolyphony = els.cPolyphony.checked;
+    });
+
+    els.tablePolyphony.addEventListener("change", function () {
+      mapping.tablePolyphony = els.tablePolyphony.checked;
+    });
+
+    els.tableTransposes.addEventListener("change", function () {
+      mapping.tableTransposes = els.tableTransposes.checked;
+      els.tablePolyphony.disabled = !mapping.tableTransposes;
+      renderInstrumentRows();
+    });
+
+    els.rRetriggers.addEventListener("change", function () {
+      mapping.rRetriggers = els.rRetriggers.checked;
+      renderInstrumentRows();
+    });
+
+    els.insertProgramChange.addEventListener("change", function () {
+      mapping.insertProgramChange = els.insertProgramChange.checked;
+      renderInstrumentRows();
+      renderChannelOverview();
+    });
+
+    els.channelOverview.addEventListener("change", function (event) {
+      const select = event.target.closest("select.channel-program-select");
+      if (!select) return;
+      mapping.channelPrograms[Number(select.dataset.channel)] = Number(select.value);
+      renderInstrumentRows();
+    });
+
+    els.kitRows.addEventListener("change", function (event) {
+      const select = event.target.closest("select.kit-note-select");
+      if (!select) return;
+      if (select.value === "") {
+        mapping.kitMappings[select.dataset.key] = -1;
+      } else {
+        mapping.kitMappings[select.dataset.key] = Number(select.value);
+      }
+    });
+
+    els.resetExpansion.addEventListener("click", function () {
+      mapping.instrumentExpansion = {};
+      if (mapping.instrumentSources) {
+        for (const index in mapping.instrumentSources) {
+          const info = infoForIndex(Number(index));
+          if (!info) continue;
+          const defaults = defaultExpansionForType(info.type);
+          const byInstrument = mapping.instrumentSources[index];
+          for (const source in byInstrument) {
+            byInstrument[source].cArps = defaults.cArps;
+            byInstrument[source].tableTransposes = defaults.tableTransposes;
+            byInstrument[source].rRetriggers = defaults.rRetriggers;
+          }
+        }
+      }
+      renderInstrumentRows();
+    });
+
+    els.usedOnly.addEventListener("change", renderInstrumentRows);
+
+    els.separateBySource.addEventListener("change", function () {
+      mapping.separateBySource = els.separateBySource.checked;
+      renderInstrumentRows();
+      renderChannelOverview();
+    });
+
+    document.querySelectorAll("th.expand-header").forEach(function (th) {
+      th.addEventListener("click", function () {
+        toggleExpansionColumn(th.dataset.kind);
+      });
+    });
+
+    document.querySelectorAll("th.sort-header").forEach(function (th) {
+      th.addEventListener("click", function () {
+        toggleInstrumentSort(th.dataset.sort);
+      });
+    });
+
+    els.instrumentRows.addEventListener("change", function (event) {
+      const source = event.target.dataset.source || null;
+      const useSource = !!(mapping.separateBySource && source);
+
+      if (event.target.matches("select.clamp-select")) {
+        const index = Number(event.target.dataset.index);
+        const value = event.target.value;
+        if (useSource) {
+          const info = infoForIndex(index);
+          if (!info) return;
+          ensureSourceSetting(info, source).clampNote =
+            value === "" ? null :
+            value === "kit" ? "kit" :
+            Number(value);
+        } else if (value === "") {
+          delete mapping.clampNotes[index];
+        } else if (value === "kit") {
+          mapping.clampNotes[index] = "kit";
+        } else {
+          mapping.clampNotes[index] = Number(value);
+        }
+        renderChannelOverview();
+        return;
+      }
+
+      if (event.target.matches("input.expand-toggle")) {
+        const index = Number(event.target.dataset.index);
+        const kind = event.target.dataset.kind;
+        if (useSource) {
+          const info = infoForIndex(index);
+          if (!info) return;
+          ensureSourceSetting(info, source)[kind] = event.target.checked;
+        } else {
+          if (!mapping.instrumentExpansion[index]) {
+            mapping.instrumentExpansion[index] = {};
+          }
+          mapping.instrumentExpansion[index][kind] = event.target.checked;
+        }
+        return;
+      }
+
+      const select = event.target.closest("select.target-select");
+      if (!select) return;
+      const index = Number(select.dataset.index);
+      const value = select.value;
+      if (useSource) {
+        const info = infoForIndex(index);
+        if (!info) return;
+        const setting = ensureSourceSetting(info, source);
+        setting.channel =
+          value === "auto" ? "auto" :
+          value === "mute" ? "mute" :
+          Number(value);
+      } else if (value === "auto") {
+        delete mapping.instrumentChannels[index];
+      } else if (value === "mute") {
+        mapping.instrumentChannels[index] = "mute";
+      } else {
+        mapping.instrumentChannels[index] = Number(value);
+      }
+      renderInstrumentRows();
+      renderChannelOverview();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        setMapping(button.dataset.preset);
+      });
+    });
+
+    document.querySelectorAll('input[name="converterMode"]').forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        if (!radio.checked) return;
+        converterMode = radio.value;
+        updateMappingVisibility();
+      });
+    });
+
+    els.outputMode.addEventListener("change", updateMappingVisibility);
+
+    // Mapping handlers run before these document-level listeners, so saving
+    // here captures every checkbox, select, preset, and column toggle change.
+    document.addEventListener("change", saveMapping);
+    document.addEventListener("click", function (event) {
+      if (
+        event.target.closest(
+          "[data-preset], #resetExpansion, th.expand-header"
+        )
+      ) {
+        saveMapping();
+      }
+    });
+    window.addEventListener("pagehide", saveMapping);
+
+    els.file.addEventListener("change", function () {
+      const file = els.file.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        try {
+          parsedSong = window.lsdsng.unpack(new Uint8Array(event.target.result));
+          songAnalysis = window.lsdsng.analyze(parsedSong);
+          fileName = file.name;
+          currentSongKey = songKeyFor(file.name, parsedSong);
+          const songMapping = loadSongMapping(currentSongKey);
+          if (songMapping) {
+            mapping = songMapping;
+          }
+          renderSongInfo();
+          renderMapping();
+          updateMappingVisibility();
+          saveMapping();
+          if (els.mappingSaveStatus) {
+            els.mappingSaveStatus.textContent = songMapping
+              ? "Loaded saved mapping for " + currentSongLabel() + "."
+              : "No saved mapping for " + currentSongLabel() +
+                " yet; started from the last used mapping. Current settings are now saved for this song.";
+          }
+          els.output.textContent = "";
+        } catch (err) {
+          parsedSong = null;
+          songAnalysis = null;
+          currentSongKey = "";
+          els.songInfo.classList.add("hidden");
+          els.mappingPanel.classList.add("hidden");
+          els.rppExport.classList.add("hidden");
+          if (els.mappingSaveStatus) {
+            els.mappingSaveStatus.textContent = "";
+          }
+          els.output.textContent = "Error: " + err;
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    els.rppExport.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (!parsedSong || !songAnalysis) {
+        alert("Please choose a file first.");
+        return;
+      }
+
+      const midiMapping = Object.assign({}, activeMapping(), {
+        programNames: GM_PROGRAMS,
+        drumNoteNames: GM_DRUM_NOTES
+      });
+      try {
+        const rppText = window.lsdsng.makeRPP(
+          parsedSong,
+          midiMapping,
+          songAnalysis,
+          window.MSGS_TEMPLATE_RPP
+        );
+        const blob = new Blob([rppText], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+
+        const rawName = String.fromCharCode.apply(null, parsedSong.name)
+          .replace(/\0/g, "")
+          .trim();
+        const baseName =
+          rawName || fileName.replace(/\.[^.]+$/, "") || "song";
+        link.download =
+          baseName.replace(/[^A-Za-z0-9._-]+/g, "_") + ".RPP";
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+        els.output.textContent =
+          "Downloaded " + link.download + " (" + rppText.length +
+          " characters).";
+      } catch (err) {
+        els.output.textContent = "Error: " + err;
+      }
+    });
+
+    els.submit.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (!parsedSong || !songAnalysis) {
+        alert("Please choose a file first.");
+        return;
+      }
+
+      const mode = els.outputMode.value;
+      if (mode === "html") {
+        els.output.innerHTML = window.lsdsng.makeHTML(parsedSong);
+        return;
+      }
+      if (mode === "json") {
+        els.output.textContent = JSON.stringify(parsedSong, null, 2);
+        return;
+      }
+
+      const midiMapping = Object.assign({}, activeMapping(), {
+        programNames: GM_PROGRAMS
+      });
+      const midiBytes = window.lsdsng.makeMIDI(
+        parsedSong,
+        midiMapping,
+        songAnalysis
+      );
+      const blob = new Blob([midiBytes], { type: "audio/midi" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+
+      const rawName = String.fromCharCode.apply(null, parsedSong.name)
+        .replace(/\0/g, "")
+        .trim();
+      const baseName = rawName || fileName.replace(/\.[^.]+$/, "") || "song";
+      link.download = baseName.replace(/[^A-Za-z0-9._-]+/g, "_") + ".mid";
+      link.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
+      els.output.textContent =
+        "Downloaded " + link.download + " (" + midiBytes.length + " bytes).";
+    });
+  })();
+  </script>
 </body>
 </html>

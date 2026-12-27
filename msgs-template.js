@@ -1,0 +1,2837 @@
+// Embedded copy of ~/Documents/REAPER Media/GM template/MSGS template.RPP
+// Used by the "Plop into RPP" export so it also works from file:// pages.
+window.MSGS_TEMPLATE_RPP = `<REAPER_PROJECT 0.1 "7.86/linux-x86_64" 1796260788 0
+  TITLE "GM / MSGS Template"
+  AUTHOR "DEFENSE MECHANISM"
+  <NOTES 0 2
+    |I hope this template is helpful!
+    |I'm going to explain some settings that might be useful.
+    |
+    |-----
+    |
+    |RECOMMENDED SETTINGS
+    |
+    |First I would probably recommend docking the track view on the left side and the
+    |MIDI editor on the right.
+    |
+    |Then, if you right click on the MIDI editor tab
+    |and choose "Contents-->One MIDI editor per-->Project"
+    |and also choose "Contents-->Options when using one MIDI editor per project-->
+    |Active MIDI item follows selection changes in arrange view"
+    |then whichever MIDI item you select will automatically appear in the editor!
+    |
+    |Clicking on a track will also automatically arm the track for recording, if that's your thing. You will want to set the track record inputs to your MIDI controller.
+    |
+    |Likewise, set the hardware output of the "MIDI Output" send to your MIDI Device - if the Microsoft GS Wavetable Synth isn't enabled in REAPER preferences, you may want to enable that now so you can route to it.
+    |
+    |You can set program change for each MIDI item in the MIDI editor Event View. I've set each track to a random instrument as default.
+    |
+    |Track volume and panning is set to control MIDI volume and panning, which is very convenient and it means that the automation is very easy (no more editing CC's! although you certainly *can* do this, if you want). However there is a caveat to this, which is that all MIDI must first be recorded from the "MIDI output track." It's already set to record the output, so when you are ready to export your MIDI, you should do the following steps:
+    |
+    |EXPORTING YOUR MIDI
+    |
+    |First, record enable the MIDI output track.
+    |Next, press Record on the transport and play the song. The combined MIDI should appear in the MIDI output track.
+    |
+    |Then, in order to export the project tempo markers, go to File-->Export project MIDI but only export the selected track (make sure the MIDI output track is the only one selected).
+    |
+    |Lastly, test your MIDI file and confirm that it works! If you need to make changes, delete the MIDI item in the MIDI output track and repeat these steps.
+    |
+    |-----
+    |
+    |Let me know if you have any questions either on Discord (DEFENSE MECHANISM#0697) or via email at defensem3ch@gmail.com!
+  >
+  RIPPLE 0 0
+  GROUPOVERRIDE 0 0 0 0
+  AUTOXFADE 129
+  ENVATTACH 1
+  POOLEDENVATTACH 0
+  TCPUIFLAGS 0
+  MIXERUIFLAGS 11 177 576
+  PEAKGAIN 1
+  FEEDBACK 0
+  PANLAW 1
+  PROJOFFS 0 -2 0
+  MAXPROJLEN 0 600
+  GRID 3199 8 1 8 1 0 0 0
+  TIMEMODE 1 5 -1 30 0 0 -1 0
+  VIDEO_CONFIG 0 0 256
+  PANMODE 3
+  CURSOR 0
+  ZOOM 291.39233244106077 48 0
+  VZOOMEX 7.44803381 420
+  USE_REC_CFG 2
+  RECMODE 1
+  SMPTESYNC 0 30 100 40 1000 300 0 0 1 0 0
+  LOOP 0
+  LOOPGRAN 0 4
+  RECORD_PATH "" ""
+  <RECORD_CFG
+    Y2FsZhgAAAAFAAAA
+  >
+  <APPLYFX_CFG
+  >
+  RENDER_FILE ""
+  RENDER_PATTERN N5_test
+  RENDER_FMT 0 2 48000
+  RENDER_1X 0 0
+  RENDER_RANGE 2 0 0 16 1000
+  RENDER_RESAMPLE 10 3 1
+  RENDER_ADDTOPROJ 0
+  RENDER_STEMS 0
+  RENDER_DITHER 0
+  RENDER_TRIM 0.000001 0.000001 0 0
+  TIMELOCKMODE 0
+  TEMPOENVLOCKMODE 0
+  ITEMMIX 0
+  DEFPITCHMODE 589824 0
+  TAKELANE 1
+  SAMPLERATE 44100 1 0
+  <RENDER_CFG
+    Y2FsZhgAAAAFAAAA
+  >
+  LOCK 1
+  <METRONOME 23 2
+    VOL 0.25 0.125
+    BEATLEN 4
+    FREQ 800 1600 1
+    SAMPLES "" "" "" ""
+    SPLIGNORE 0 0
+    SPLDEF 2 660 "" 0 ""
+    SPLDEF 3 440 "" 0 ""
+    PATTERN 0 169
+    PATTERNSTR ABBB
+    MULT 1
+  >
+  GLOBAL_AUTO -1
+  TEMPO 120 2 4 0
+  PLAYRATE 1 0 0.25 4
+  SELECTION 0 0
+  SELECTION2 0 0
+  <EXTSTATE
+    <DOCKCFG
+      MIDIEDIT:{1199EC40-4B50-184F-5B73-EFF0E7EA2E87} "0.50000000 1"
+      MIDIEDIT:{8D48AF6E-721D-8B30-F5D8-7F351D556513} "0.50000000 2"
+    >
+  >
+  MASTERAUTOMODE 0
+  MASTERTRACKHEIGHT 0 0
+  MASTERPEAKCOL 16576
+  MASTERMUTESOLO 0
+  MASTERTRACKVIEW 1 0.6667 0.5 0.5 0 -1 0 0 0 0 0 0 0 0 0
+  MASTERHWOUT 0 0 1 0 0 0 0 -1
+  MASTER_NCH 2 2
+  MASTER_VOLUME 1 0 -1 -1 1
+  MASTER_PANMODE 3
+  MASTER_FX 1
+  MASTER_TRACKID {9D97C282-92BF-B028-49B4-2155F108EEDA}
+  MASTER_SEL 0
+  <MASTERPLAYSPEEDENV
+    EGUID {9DD37FDB-243F-03FD-E9F5-FA1BAFAADED8}
+    ACT 0 -1
+    VIS 0 1 1
+    LANEHEIGHT 0 0
+    ARM 0
+    DEFSHAPE 0 -1 -1
+  >
+  <TEMPOENVEX
+    EGUID {EEBE538C-5F8C-1D5F-18D4-BB59A8D9419B}
+    ACT 0 -1
+    VIS 0 0 1
+    LANEHEIGHT 0 0
+    ARM 0
+    DEFSHAPE 1 -1 -1
+    PT 0.000000000000 120.0000000000 1 262146 0 1 0 "" 0 0 0 ..
+    PT 1.000000000000 150.0000000000 1 262148 0 1 0 "" 0 0 0 ....
+  >
+  RULERHEIGHT 85 86
+  RULERLANE 1 4 "" 0 -1 0
+  RULERLANE 2 8 "" 0 -1 0
+  <SCREENSET
+    <SET
+      POS 1
+      NAME "MIDI Editing"
+      MASK -1
+      CURSORPOS 17.14285714
+      SCROLLX 0 0
+      TRACKSCALE 9.1803577
+      SCROLLY 0
+      VZOOM 4
+      MIXERORDER 16 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+      TRACKHEIGHT {ACF135D4-D855-E18F-24EF-16A6E8E2A5A3} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {19FB24BE-BA40-E842-7B33-7C7CBD802FFA} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {90116981-9D26-CFF6-80B3-A515A89B9FDB} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {AEC9DD88-5ADA-7542-C5E5-1E77E3A78BC1} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {F8819746-8E85-A86D-F354-11F643E86985} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {C2BADC60-9EE3-FB06-7CBE-15C302EED86C} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {6541F672-F03F-5F66-7438-A9480ACE8EF9} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {096CF265-5B06-67DC-1AFA-B5F1F25741D0} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {58E28F54-E65F-2FE6-8BC7-AEC8FC1B59A4} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {F8825989-9861-B0C0-87E0-3A0FD72226EB} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {A90A0B6F-958D-7F35-D149-C235FCB338AD} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {5E7CE8C2-D9BA-98F7-A63F-5E83133E26E2} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {B16746F7-79FC-4037-198F-D824FD077BB9} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {E236FBC9-A554-2758-24AA-EB0BDF60B76B} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {70EB82C9-AF00-63CF-4CE6-F91352C5939A} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {8B343807-C260-6B87-DDDF-F39E59582B88} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+      TRACKHEIGHT {A5386683-49B3-61F1-B6DD-9F240962C1EF} 0 1 0 0.6667 0.5 0.5 0 0 -1 0 1 0 -1 0 -1 -1 -1
+    >
+  >
+  <PROJBAY
+  >
+  <TRACK {1ECAE23A-9460-1422-CC2B-311EFD6AFEA0}
+    NAME "Rendered MIDI out"
+    PEAKCOL 31607797
+    BEAT -1
+    AUTOMODE 0
+    PANLAWFLAGS 3
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    FIXEDLANES 9 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 4 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {1ECAE23A-9460-1422-CC2B-311EFD6AFEA0}
+    PERF 0
+    AUXRECV 1 0 1 0 0 0 0 -1 0 -1:U 0 -1 ''
+    AUXRECV_SLOT_HINT 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+  >
+  <TRACK {BEDC7CFD-DBF3-B0A9-B743-B1959D91FE0A}
+    NAME GLGS
+    PEAKCOL 16842675
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 4 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/GM.reabank"
+    FX 1
+    TRACKID {BEDC7CFD-DBF3-B0A9-B743-B1959D91FE0A}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <CLAP "CLAPi: GLGS (GLGS)" org.glgs.glgs ""
+        CFG 4 1280 756 default
+        <STATE
+          VExVTVNHTEcFAAAAAAAAABgAAAAAAAAA6AMAAAAAAAAAAgAAAAAAANAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC9ob21lL2Fhcm9uLy5jbGFwL2dtLmRscw==
+        >
+      >
+      MULTIFXLINK 0
+      PRESETNAME default
+      FLOATPOS 32 60 1280 784
+      FXID {7C020030-4541-B191-D9A4-F971B8578911}
+      WAK 0 0
+    >
+  >
+  <TRACK {6D7F6157-9658-E08B-6AE4-3872F52FB100}
+    NAME Sysex
+    PEAKCOL 16834047
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {6D7F6157-9658-E08B-6AE4-3872F52FB100}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0
+      SNAPOFFS 0
+      LENGTH 0.49974773612244
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9E7C8211-ECDC-9973-EF0B-86CC121B7809}
+      IID 116
+      NAME "GS Reset + Master Volume 127"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {D93DE93C-214B-0139-ACD3-9B1EB60BF219}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {832CDDE2-B1AC-4E6B-AD09-15F7C274CD58}
+        <X 0 0
+          8EEQQhJAAH8AQfc=
+        >
+        <x 480 0
+          8H9/BAEAf/c=
+        >
+        E 480 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {1D0E62CD-ABCB-860E-D8EE-9C01658CFB56}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1610
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW 718.206956 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 0.79 64
+      >
+    >
+  >
+  <TRACK {ACF135D4-D855-E18F-24EF-16A6E8E2A5A3}
+    NAME Ch.1
+    PEAKCOL 33523544
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 0
+    VU 2
+    MIDICTL 0 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    <RECCFG 0
+      ZXZhdyAAAA==
+    >
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {ACF135D4-D855-E18F-24EF-16A6E8E2A5A3}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 324 357 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 ""
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 1
+      >
+      MULTIFXLINK 0
+      FLOATPOS 32 60 600 120
+      FXID {FA312600-BA63-A137-4D7C-0AC74F3CF187}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {A240C071-834A-1BF8-5A6A-69E9B0CE62A3}
+      IID 4
+      NAME "MIDI 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {0876E468-D48C-2444-6154-EC708B50EB22}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {C77702F3-5A4C-B4DC-D991-2F3088196FF5}
+        E 0 b0 00 00
+        E 0 b0 20 00
+        E 0 c0 1c 00
+        E 0 b0 65 00
+        E 0 b0 64 00
+        E 54 b0 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {8D48AF6E-721D-8B30-F5D8-7F351D556513}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 3
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {0BF58354-CA26-C7FA-A254-521C589E77AD}
+    NAME "Muted Guitar "
+    PEAKCOL 33523544
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 1
+    REC 1 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {0BF58354-CA26-C7FA-A254-521C589E77AD}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 69.84000000000238
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {D42785CF-B3DE-829F-EEF4-A1413100BF05}
+      IID 4
+      NAME "MIDI 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0.0625 0.125
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {38602BBF-1057-600E-A7BF-3C7C4073AC7B}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {5030BE4D-F3E8-BF31-656A-8236CFC58267}
+        E 89 b0 01 08
+        E 167647 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {217490A0-E516-17EE-A58B-DB9FDFA89980}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 687
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -1353.804559 1070.136644 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {19FB24BE-BA40-E842-7B33-7C7CBD802FFA}
+    NAME Ch.2
+    PEAKCOL 31202946
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 1
+    VU 2
+    MIDICTL 1 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {19FB24BE-BA40-E842-7B33-7C7CBD802FFA}
+    PERF 0
+    LAYOUTS B A
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 752 530 868 150
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 2"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 2
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 2"
+      FLOATPOS 32 60 600 120
+      FXID {B8CC9A57-00F5-BFB1-EDFF-9532635DAB38}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {D0F43EBD-A1EA-B604-6483-D56D6806C3AC}
+      IID 5
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {4315AD08-1E51-7602-0C77-7AB947953D59}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {0D1E0E8B-10E9-3DA6-F171-CA8EB554328F}
+        E 0 b1 00 00
+        E 0 b1 20 00
+        E 0 c1 62 00
+        E 0 b1 65 00
+        E 0 b1 64 00
+        E 54 b1 06 0c
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {4018659B-CE27-4D21-99AC-0E31BA103518}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 4
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -28.82398 2932.075472 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {A686D399-1216-0D7E-BFA8-4986949C218C}
+    NAME "Crystal "
+    PEAKCOL 31202946
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A686D399-1216-0D7E-BFA8-4986949C218C}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 71.99600000000501
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {771CCBE7-3036-67F4-5CF2-FB8FFD9D6CAD}
+      IID 5
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {47FB7A25-CCD1-AA9F-DF4A-899A1E8E8D2D}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {165EA445-AB2B-B9B3-E503-68DBA6238468}
+        E 172790 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {30051A4A-6453-098A-B135-4A03847036C0}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 688
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -1920 72.631157 46 16 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {90116981-9D26-CFF6-80B3-A515A89B9FDB}
+    NAME Ch.3
+    PEAKCOL 24861026
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 -0.4 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 2
+    VU 2
+    MIDICTL 2 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {90116981-9D26-CFF6-80B3-A515A89B9FDB}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 619 448 868 150
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 3"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 3
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 3"
+      FLOATPOS 32 60 600 120
+      FXID {16A75AD0-A069-858F-6F1B-846EFB0511A5}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C326AA8A-5883-27A9-468C-505872C4C563}
+      IID 16
+      NAME "MIDI 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {02AD6D18-F6D9-11FF-F21D-EDF828F06B34}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {482A7648-4BCA-D707-6746-7A8C94F20FF2}
+        E 0 b2 00 00
+        E 0 b2 20 00
+        E 0 c2 06 00
+        e 0 b2 06 0c
+        E 0 b2 65 00
+        E 0 b2 64 00
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {B5DC3F5C-3E59-7DEF-03F1-8140822AEFF4}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 17
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -28.82398 2932.075472 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {AD5F489F-7B50-37F4-D9DE-1B5D1CDD4BED}
+    NAME "Harpsichord "
+    PEAKCOL 24861026
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {AD5F489F-7B50-37F4-D9DE-1B5D1CDD4BED}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 71.13066666667062
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9BEC36A6-34CC-E8CD-BD78-8CDD7006ED7B}
+      IID 16
+      NAME "MIDI 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {6E540AD2-14AF-3A4B-D699-8742741553AB}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {DDC6AC6D-69B7-6627-168C-E43D22B3D652}
+        E 170714 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {F3F5A51F-5FC5-F839-050F-A50102EA9A91}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 689
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW 8504.643245 123.633253 41 21 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {AEC9DD88-5ADA-7542-C5E5-1E77E3A78BC1}
+    NAME Ch.4
+    PEAKCOL 24641445
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 3
+    VU 2
+    MIDICTL 3 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {AEC9DD88-5ADA-7542-C5E5-1E77E3A78BC1}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 619 431 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 4"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 4
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 4"
+      FLOATPOS 32 60 600 120
+      FXID {309CDBD1-E7A2-04CE-38CF-8465EF9C0C86}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C696FE02-332B-767A-2DBA-17ABFA33457B}
+      IID 12
+      NAME "MIDI 4"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {61BB7F72-A6B0-C5D3-A5F6-39B0BA4B186A}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {50AFF034-FB99-8094-687E-D5F8B9015435}
+        E 0 b3 00 00
+        E 0 b3 20 00
+        E 0 c3 53 00
+        E 0 b3 64 00
+        E 0 b3 65 00
+        E 0 b3 06 02
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {E1BEA04F-B783-94E1-5CE5-DE03532B0AED}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 13
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -28.82398 2932.075472 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {6C4882A0-F02C-20FE-EED8-EE38A8E5C4E2}
+    NAME "Chiffer Lead "
+    PEAKCOL 24641445
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {6C4882A0-F02C-20FE-EED8-EE38A8E5C4E2}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {91512C3F-4CDF-CC75-A61D-AB8B624DC303}
+      IID 12
+      NAME "MIDI 4"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C2CC5132-6686-FD5F-701F-2291D2AFCB8D}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {E1DC2251-D81D-FAA2-D596-A31C61BE4376}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {56510DAA-1B4E-A7ED-B3C0-647777EC64D7}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 690
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {F8819746-8E85-A86D-F354-11F643E86985}
+    NAME Ch.5
+    PEAKCOL 27231833
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 4
+    VU 2
+    MIDICTL 4 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {F8819746-8E85-A86D-F354-11F643E86985}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 619 431 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 5"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 5
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 5"
+      FLOATPOS 32 60 600 120
+      FXID {D6257C21-EB67-D17B-7E1B-BC2763BFE6A7}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {72203D87-E2EB-ED88-1387-EDDBBAFD5CC7}
+      IID 161
+      NAME "MIDI 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E079C827-3216-69CE-5888-8FEA6D939F3F}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {24A15247-0767-31E6-BE95-508BBC5E06EE}
+        E 0 b4 00 08
+        E 0 b4 20 00
+        E 0 c4 3f 00
+        E 0 b0 65 00
+        E 0 b0 64 00
+        E 54 b0 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {64BA69F9-9EDC-F987-D5F8-269FE42B24DC}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1732
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {6EB35897-5B80-855E-5B1D-E020C674E9C2}
+    NAME "Synth Brass4 "
+    PEAKCOL 27231833
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {6EB35897-5B80-855E-5B1D-E020C674E9C2}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0.9999
+      SNAPOFFS 0
+      LENGTH 63.24951176470589
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {0CAD24C6-4972-516A-7DB5-A968B81DE7E2}
+      IID 13
+      NAME "MIDI 5"
+      VOLPAN 1 0 1 -1
+      SOFFS 0.00038296637929 0.00076593275858
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {A5D175B6-D42F-F9A4-BFF5-7767C9A9FB1E}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {5F3B45CB-DE3A-4171-90FE-95FC286F8B29}
+        E 151800 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {4CB6A634-D883-3978-C327-1AA12B42A975}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 691
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1919.072705 67.426799 47 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {C2BADC60-9EE3-FB06-7CBE-15C302EED86C}
+    NAME Ch.6
+    PEAKCOL 33515152
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 -0.376 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 5
+    VU 2
+    MIDICTL 5 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {C2BADC60-9EE3-FB06-7CBE-15C302EED86C}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 6"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 6
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 6"
+      FLOATPOS 32 60 600 120
+      FXID {BC57B684-93D2-C78B-07C7-B8C57B72623B}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {729BA05D-0DAF-D6E8-4D6E-7551BE6754FD}
+      IID 162
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {88FF72E6-2CC5-F118-694A-ADED7811B163}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {E751B739-A627-B7AE-5708-626479B0D496}
+        E 0 b5 00 00
+        E 0 b5 20 00
+        E 0 c5 28 00
+        E 0 b1 65 00
+        E 0 b1 64 00
+        E 54 b1 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {CA2AB49E-2CB6-D3C7-9362-D17F04045C5D}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1733
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {F1AF95CB-6975-16A7-360E-C8DE8D499E8A}
+    NAME "Violin "
+    PEAKCOL 33515152
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {F1AF95CB-6975-16A7-360E-C8DE8D499E8A}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+    >
+    <ITEM
+      POSITION 0.9999
+      SNAPOFFS 0
+      LENGTH 71.996020000005
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1F276FD2-3DA7-1195-DC73-9352F912C69F}
+      IID 174
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {9FD127C4-31CF-8012-A9FA-44E5BEBE6723}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {58A325E8-C5A3-516F-3B36-BDF545713AF7}
+        E 172790 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {69AD9BEA-CF16-9D87-602E-5E8CF0CE5326}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1745
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 10 100 0 0 1
+        CFGEDITVIEW -1919.808 17.165519 40 15 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {6541F672-F03F-5F66-7438-A9480ACE8EF9}
+    NAME Ch.7
+    PEAKCOL 24117130
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 6
+    VU 2
+    MIDICTL 6 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {6541F672-F03F-5F66-7438-A9480ACE8EF9}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 7"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 7
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 7"
+      FLOATPOS 32 60 600 120
+      FXID {9355736F-3606-3B59-9231-F164CE415985}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9B1C7183-E2E8-5B4E-916A-086D467D588A}
+      IID 163
+      NAME "MIDI 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {76144BC3-9A1C-B569-03BB-0C5F78DA6726}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {E8A5E295-FE01-3CA0-9042-2E402A8CC9F1}
+        E 0 b6 00 00
+        E 0 b6 20 00
+        E 0 c6 00 00
+        e 0 b2 06 02
+        E 0 b2 64 00
+        E 0 b2 65 00
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {AEF5411A-A3BC-31FD-1ABA-19240B30F28D}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1734
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {0EB0306B-367E-CC23-4837-FB4F5835D51D}
+    NAME "Acoustic Grand Piano "
+    PEAKCOL 24117130
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {0EB0306B-367E-CC23-4837-FB4F5835D51D}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {62ED304C-2D26-7240-8CFA-F6365FBFA0A6}
+      IID 15
+      NAME "MIDI 7"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {92634E37-43F1-32CD-5D9B-E14133BD18C5}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {410D3020-37D3-70EE-94A7-16BDCC0B572F}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {CB03AD9F-39D8-58F9-0026-7B728E83121B}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 693
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 47 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {096CF265-5B06-67DC-1AFA-B5F1F25741D0}
+    NAME Ch.8
+    PEAKCOL 27813887
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 7
+    VU 2
+    MIDICTL 7 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {096CF265-5B06-67DC-1AFA-B5F1F25741D0}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 8"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 8
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 8"
+      FLOATPOS 32 60 600 120
+      FXID {0E0E2358-487D-AEFB-2780-FB6223B6FBF0}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {F3D20FA6-AA92-BECC-5A47-A0423A9F5D4D}
+      IID 164
+      NAME "MIDI 4"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C6F6812E-1055-332B-EAB7-333E776CB605}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {B163BA59-14F2-C6A1-71CF-A4A2C2DB7F21}
+        E 0 b7 00 00
+        E 0 b7 20 00
+        E 0 c7 66 00
+        E 0 b3 64 00
+        E 0 b3 65 00
+        E 0 b3 06 02
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {BC91CCC3-6280-5173-35D8-3BA1C7E474AE}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1735
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {3B2C4FB1-0405-0D30-A649-DBDA30F951D1}
+    NAME "Echo Drops "
+    PEAKCOL 27813887
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {3B2C4FB1-0405-0D30-A649-DBDA30F951D1}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {8FC26B64-9AAE-06AC-5158-A92ECE87CA46}
+      IID 18
+      NAME "MIDI 8"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {552ED784-A395-8E2B-E449-EF79C1A304F8}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {EB8D14A2-4631-17D2-469B-86045005FA0B}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {43FFFD7E-AEEC-5555-A40D-A020503390B6}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 694
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {58E28F54-E65F-2FE6-8BC7-AEC8FC1B59A4}
+    NAME Ch.9
+    PEAKCOL 33526114
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0.312 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 8
+    VU 2
+    MIDICTL 8 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {58E28F54-E65F-2FE6-8BC7-AEC8FC1B59A4}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 9"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 9
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 9"
+      FLOATPOS 32 60 600 120
+      FXID {B40369F6-D2D9-178F-A2CE-24F8E9DA0ECC}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {96E7799B-D5F7-2CAD-B180-D8AF1553B18E}
+      IID 165
+      NAME "MIDI 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E7C2DD56-725C-2160-71C6-FB3EFFE32A35}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {48FFD1ED-D142-0EDB-9122-8AD496CF9758}
+        E 0 b8 00 00
+        E 0 b8 20 00
+        E 0 c8 37 00
+        E 0 b0 65 00
+        E 0 b0 64 00
+        E 54 b0 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {D3473430-1492-D148-B0FB-CAC91791351D}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1736
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {D480B6D9-FD1C-CA11-F3AB-8337336DCA2C}
+    NAME "Orchestra Hit "
+    PEAKCOL 33526114
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {D480B6D9-FD1C-CA11-F3AB-8337336DCA2C}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {AEA7A662-9636-EDA0-6A9F-73BE336DD971}
+      IID 20
+      NAME "MIDI 9"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {EE513C61-48F7-62F4-5CE0-B9C96C2FB60F}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {34A0FE97-DF4E-F5CA-0CCF-71BFB628E45E}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {2F95AA50-94DE-564B-E26B-7C455144EBAA}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 695
+        EVTFILTER 0 -1 -1 -1 -1 9 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 128 100 0 0 1
+        CFGEDITVIEW 18829.68015 0.036413 45 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 0 1 1 10 1 1 0.25 851 323 2568 1290 1 0 0 1 4 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {F8825989-9861-B0C0-87E0-3A0FD72226EB}
+    NAME Ch.10
+    PEAKCOL 24412927
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 9
+    VU 2
+    MIDICTL 9 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed_Drums.reabank"
+    FX 1
+    TRACKID {F8825989-9861-B0C0-87E0-3A0FD72226EB}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    <MIDINOTENAMES
+      -1 35 "Acoustic Bass Drum 	" 0 35
+      -1 36 "Bass Drum 	" 0 36
+      -1 37 "Side Stick 	 	" 0 37
+      -1 38 "Acoustic Snare 	 	" 0 38
+      -1 39 "Hand Clap 	" 0 39
+      -1 40 "Electric Snare 	" 0 40
+      -1 41 "Low Floor Tom 	" 0 41
+      -1 42 "Closed Hi Hat 	" 0 42
+      -1 43 "High Floor Tom 	" 0 43
+      -1 44 "Pedal Hi-Hat 	" 0 44
+      -1 45 "Low Tom 	" 0 45
+      -1 46 "Open Hi-Hat 	" 0 46
+      -1 47 "Low-Mid Tom 	" 0 47
+      -1 48 "Hi Mid Tom 	" 0 48
+      -1 49 "Crash Cymbal 1 	" 0 49
+      -1 50 "High Tom 	" 0 50
+      -1 51 "Ride Cymbal 1 	" 0 51
+      -1 52 "Chinese Cymbal 	" 0 52
+      -1 53 "Ride Bell  	" 0 53
+      -1 54 "Tambourine 	" 0 54
+      -1 55 "Splash Cymbal 	" 0 55
+      -1 56 "Cowbell 	" 0 56
+      -1 57 "Crash Cymbal 2 	" 0 57
+      -1 58 Vibraslap 0 58
+      -1 59 "Ride Cymbal 2" 0 59
+      -1 60 "Hi Bongo" 0 60
+      -1 61 "Low Bongo" 0 61
+      -1 62 "Mute Hi Conga" 0 62
+      -1 63 "Open Hi Conga" 0 63
+      -1 64 "Low Conga" 0 64
+      -1 65 "High Timbale" 0 65
+      -1 66 "Low Timbale" 0 66
+      -1 67 "High Agogo" 0 67
+      -1 68 "Low Agogo" 0 68
+      -1 69 Cabasa 0 69
+      -1 70 Maracas 0 70
+      -1 71 "Short Whistle" 0 71
+      -1 72 "Long Whistle" 0 72
+      -1 73 "Short Guiro" 0 73
+      -1 74 "Long Guiro" 0 74
+      -1 75 Claves 0 75
+      -1 76 "Hi Wood Block" 0 76
+      -1 77 "Low Wood Block" 0 77
+      -1 78 "Mute Cuica" 0 78
+      -1 79 "Open Cuica" 0 79
+      -1 80 "Mute Triangle" 0 80
+      -1 81 "Open Triangle" 0 81
+    >
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 10"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 10
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 10"
+      FLOATPOS 32 60 600 120
+      FXID {C58D8229-B2EA-870B-CED3-7281A1B1A833}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B4902E77-F49A-7715-ED2C-A3B10D47BC4B}
+      IID 21
+      NAME "MIDI 10"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {EE2334D3-06C8-E4C2-2DA1-E3B25CD9BFAD}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {94B933BE-BD47-B0C3-42D4-BDB473025F5F}
+        E 0 b9 00 00
+        E 0 b9 20 00
+        E 0 c9 00 00
+        e 0 b9 65 00
+        E 0 b9 64 00
+        E 0 b9 06 02
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {2EF97CAD-15E9-D8FB-DB54-76D9F8EFF0EA}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 22
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {FEC916C1-BD5B-C48E-2FC0-9EA9EDAA6942}
+    NAME "Standard "
+    PEAKCOL 24412927
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {FEC916C1-BD5B-C48E-2FC0-9EA9EDAA6942}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {2CC91EEB-C9CB-ED37-84B5-B9E3F5406405}
+      IID 21
+      NAME "MIDI 10"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {3E8D1871-A9F5-939F-C731-B0E2C1410185}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {5362585E-3EC3-D359-70EB-6FB003B2005D}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {5CC5BE59-D58D-7415-D4E6-4287B9DADC4F}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 696
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 128 100 0 0 1
+        CFGEDITVIEW -1920 0.009217 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {A90A0B6F-958D-7F35-D149-C235FCB338AD}
+    NAME Ch.11
+    PEAKCOL 33516166
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0.16 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 10
+    VU 2
+    MIDICTL 10 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {A90A0B6F-958D-7F35-D149-C235FCB338AD}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 11"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 11
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 11"
+      FLOATPOS 32 60 600 120
+      FXID {B3EABC1C-5559-CE61-4910-C8BF491161B9}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {429D19A1-1220-A623-21AE-5655F5326B6A}
+      IID 166
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {722F73D6-FCEE-4DCA-3B8C-32E6A4766EC0}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {0696CF7B-8875-1DAC-0D7B-62A70EDDB898}
+        e 0 b1 00 00
+        e 0 b1 20 00
+        e 0 c1 77 00
+        E 0 b1 65 00
+        E 0 b1 64 00
+        E 54 b1 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {06D6AEBE-72E8-B15F-3196-1C2465DA415B}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1737
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {D18E9630-8000-439E-D74A-10004D7A1040}
+    NAME ""
+    PEAKCOL 33516166
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {D18E9630-8000-439E-D74A-10004D7A1040}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {17CCF071-01FF-7598-BEC3-C96015E5DC18}
+      IID 22
+      NAME "MIDI 11"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {6F2287ED-33D4-48D5-9214-8CB9C4185291}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {AD5D88E1-26B3-5172-0C98-A5F42CD2BEAE}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {87173CE9-D81D-185E-F8A2-A4C683F3E18E}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 697
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 128 100 0 0 1
+        CFGEDITVIEW -1920 0.009217 51 31 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {5E7CE8C2-D9BA-98F7-A63F-5E83133E26E2}
+    NAME Ch.12
+    PEAKCOL 16828295
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 -0.28 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 11
+    VU 2
+    MIDICTL 11 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {5E7CE8C2-D9BA-98F7-A63F-5E83133E26E2}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 111 868 150
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 13"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 12
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 13"
+      FLOATPOS 32 60 600 120
+      FXID {78C9F94F-75EF-DCF1-8870-916A95412037}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {A091D941-463E-B039-42A9-5B1923E9D467}
+      IID 167
+      NAME "MIDI 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {1C6B3BB4-B0C5-9739-7682-C31A2FC6370A}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {1B43CB47-C048-02A0-4EF2-7C7DA96BBFF1}
+        E 0 bb 00 00
+        E 0 bb 20 00
+        E 0 cb 29 00
+        e 0 b2 06 02
+        E 0 b2 64 00
+        E 0 b2 65 00
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {0294259F-92C7-41B8-DD45-52B23D19DF23}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1738
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {7E492150-9032-97F6-04E2-90A582C69817}
+    NAME "Viola "
+    PEAKCOL 16828295
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {7E492150-9032-97F6-04E2-90A582C69817}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {EECAB61F-C777-0B05-96DB-BA5F72030225}
+      IID 23
+      NAME "MIDI 12"
+      VOLPAN 1 0 1 -1
+      SOFFS 0.00052083333333 0.00104166666666
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {1AEEFC17-2A27-7F29-D3E1-0BF9D5327A26}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {406C61F9-80EB-2749-15AE-CBEF5BBA8D6E}
+        E 151800 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {2B702388-2F81-2BF8-4949-F0E42DEAFCB5}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 698
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {B16746F7-79FC-4037-198F-D824FD077BB9}
+    NAME Ch.13
+    PEAKCOL 29198075
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 12
+    VU 2
+    MIDICTL 12 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {B16746F7-79FC-4037-198F-D824FD077BB9}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 128 868 150
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 13"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 13
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 13"
+      FLOATPOS 0 0 0 0
+      FXID {EDA7371B-6068-8C9A-CA0E-ABFD3F5A1F2D}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {3A940FE4-0CE6-447A-6365-CB6FAA985B01}
+      IID 168
+      NAME "MIDI 4"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {4A8A446B-0AF1-C86E-C704-394B7B95FD30}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {1EC5DA82-A61D-4739-71AF-D45EC35D3D94}
+        E 0 bc 00 01
+        E 0 bc 20 00
+        E 0 cc 26 00
+        E 0 b3 64 00
+        E 0 b3 65 00
+        E 0 b3 06 02
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {52B782A6-161B-8915-37A6-C5515ECC1256}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1739
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {362E5800-B239-2619-89D7-517AEA9CE63C}
+    NAME "Synth Bass 101 "
+    PEAKCOL 29198075
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {362E5800-B239-2619-89D7-517AEA9CE63C}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C9E95A2A-F5F7-0BE6-ED84-65E57186880B}
+      IID 24
+      NAME "MIDI 13"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {5FE1C75C-088D-E281-BD77-8ED15721BFCC}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {5D6908F9-A17A-5AF9-130E-F73773D19736}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {7E9E2794-08A6-531C-406F-5A328A9CFA3E}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 699
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {E236FBC9-A554-2758-24AA-EB0BDF60B76B}
+    NAME Ch.14
+    PEAKCOL 28049300
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 13
+    VU 2
+    MIDICTL 13 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {E236FBC9-A554-2758-24AA-EB0BDF60B76B}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 14"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 14
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 14"
+      FLOATPOS 32 60 600 120
+      FXID {D9DFD8B6-0555-264A-14A7-25EA022A68AB}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {126F64F8-54B7-A564-06C1-B8CDC891E76B}
+      IID 169
+      NAME "MIDI 1"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {D8FF9B8C-C076-6EAB-8E7D-7DA944934F54}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {69D19FCD-CEFE-60C7-8870-B78092F0FECF}
+        E 0 bd 00 00
+        E 0 bd 20 00
+        E 0 cd 29 00
+        E 0 b0 65 00
+        E 0 b0 64 00
+        E 54 b0 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {FEDA7BAC-DDD9-B1B5-E109-0F303FDF70E2}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1740
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {2C40AB93-7AAE-BD94-091A-15EDA6B6D112}
+    NAME "Viola "
+    PEAKCOL 28049300
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {2C40AB93-7AAE-BD94-091A-15EDA6B6D112}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {97AFABEA-D6E7-9B06-CC0C-0A5E1E06318A}
+      IID 25
+      NAME "MIDI 14"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {F7BFB640-C8D3-24E9-B3C5-A5E847C32027}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {E8C70E8C-558C-1436-6D3F-853AA151F98E}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {58144AD1-E909-2BA2-6EB5-761E07BAE5EE}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 700
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <TRACK {70EB82C9-AF00-63CF-4CE6-F91352C5939A}
+    NAME Ch.15
+    PEAKCOL 16806143
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0.416 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 14
+    VU 2
+    MIDICTL 14 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {70EB82C9-AF00-63CF-4CE6-F91352C5939A}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 15"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 15
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 15"
+      FLOATPOS 32 60 600 120
+      FXID {B8EAB775-CF66-EB91-09C3-DE1FF83AB9F3}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {93E23804-8419-1AA3-EC51-D4BEE298F081}
+      IID 170
+      NAME "MIDI 2"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {673A8F85-CC53-12C8-E1BC-D03D142EF660}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {427C0212-1394-2F7A-A103-1A0E1A4B7402}
+        E 0 be 00 00
+        E 0 be 20 00
+        E 0 ce 3e 00
+        E 0 b1 65 00
+        E 0 b1 64 00
+        E 54 b1 06 02
+        E 906 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {276E7008-C380-3CA1-F927-593A3B470BA7}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1741
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {CFAA578A-E062-27B3-66E2-F097116E16E2}
+    NAME "Synth Brass 1 "
+    PEAKCOL 16805886
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {CFAA578A-E062-27B3-66E2-F097116E16E2}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {8A00DB60-40FF-A7D3-3A48-BE757C5F4F4D}
+      IID 26
+      NAME "MIDI 15"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {F4C8C41B-0AEF-236E-1A9E-0DC41763BDE9}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {EAF7120E-F1DA-1B1C-E35A-40597ACA2773}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {5505E556-4085-7E3E-D0AD-55FD5CAEA6F5}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 701
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE 11 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 48 22 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -244
+        CFGEDIT 1 1 0 0 1 0 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0 0 0 0 0 0 0 0 1 64
+      >
+    >
+  >
+  <TRACK {8B343807-C260-6B87-DDDF-F39E59582B88}
+    NAME Ch.16
+    PEAKCOL 32489583
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 1 1
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 -1 1 7 0 0 0 0
+    MIDI_INPUT_CHANMAP 15
+    VU 2
+    MIDICTL 15 0
+    TRACKHEIGHT 0 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    MIDIBANKPROGFN "/home/aaron/.config/REAPER/Data/MSGS_Fixed.reabank"
+    FX 1
+    TRACKID {8B343807-C260-6B87-DDDF-F39E59582B88}
+    PERF 0
+    LAYOUTS B ""
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <FXCHAIN
+      WNDRECT 32 94 722 719
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <LV2 "LV2: MIDI Channelize (MIDI)" http://kxstudio.sf.net/carla/plugins/midichannelize ""
+        CFG 0 0 0 "Channel 16"
+        MIDI lv2_midi_in 0 0 
+        MIDI lv2_midi_out 1 0 
+        P channel 16
+      >
+      MULTIFXLINK 0
+      PRESETNAME "Channel 16"
+      FLOATPOS 32 60 600 120
+      FXID {C0E4B8EB-A184-2AD4-DDE8-B594D4E5D6CF}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 0.5
+      SNAPOFFS 0
+      LENGTH 0.5
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {4E6E70C5-7012-7D87-9893-80ECC977A8CA}
+      IID 171
+      NAME "MIDI 3"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {3B73356D-78E8-A363-07FB-944C4EA205AA}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {AABE9FBC-6B92-21EA-ABFF-9875330A2A17}
+        E 0 bf 00 08
+        E 0 bf 20 00
+        E 0 cf 01 00
+        e 0 b2 06 02
+        E 0 b2 64 00
+        E 0 b2 65 00
+        E 960 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {355B5446-B1B7-EDA7-CE7A-8EE7785F7999}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 1742
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -241.793044 295.380973 24 12 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL 244
+        CFGEDIT 1 1 0 0 1 4 1 1 1 1 1 0.25 851 323 2568 1290 1 0 1 1 0.25 0 0 0 0 0.5 1 0 1 64
+      >
+    >
+  >
+  <TRACK {414A3B6B-A6B7-B60F-6EAA-08DD15965CFC}
+    NAME "Piano 2w "
+    PEAKCOL 32489583
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 2 -2
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 -1 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 5088 1 7 0 0 0 0
+    AUTO_RECARM 1
+    VU 2
+    TRACKHEIGHT 0 0 0 0 -1 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {414A3B6B-A6B7-B60F-6EAA-08DD15965CFC}
+    PERF 0
+    MIDIOUT -1 -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1
+      SNAPOFFS 0
+      LENGTH 63.24941176470588
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {122BB7A6-2309-35A6-980D-934698175E24}
+      IID 27
+      NAME "MIDI 16"
+      VOLPAN 1 0 1 -1
+      SOFFS 0 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {F156005A-8E92-70DB-32D9-BD2F7D83A452}
+      <SOURCE MIDI
+        HASDATA 1 960 QN
+        CCINTERP 32
+        POOLEDEVTS {0A9AEA3D-6DB4-E18C-0DD2-4B2825CFAC6C}
+        E 151799 b0 7b 00
+        CCINTERP 32
+        CHASE_CC_TAKEOFFS 1
+        GUID {04564779-1DF2-F06D-6954-5AE836CEFBB2}
+        IGNTEMPO 0 120 4 4
+        SRCCOLOR 702
+        EVTFILTER 0 -1 -1 -1 -1 0 0 0 0 -1 -1 -1 -1 0 -1 0 -1 -1
+        VELLANE -1 100 0 0 1
+        CFGEDITVIEW -1920 67.426799 57 20 0 -1 0 0 0 0.5
+        KEYSNAP 0
+        TRACKSEL -508
+        CFGEDIT 1 1 0 1 0 1 1 1 1 1 1 0.25 851 323 2568 1290 1 0 0 1 0 0 0 0 0 0.5 0 0 1 64
+      >
+    >
+  >
+  <EXTENSIONS
+    <SWSAUTOCOLOR
+      {00000000-0000-0000-0000-000000000000} 0 "" "" ""
+      {1ECAE23A-9460-1422-CC2B-311EFD6AFEA0} 66407394 "" "" ""
+      {BEDC7CFD-DBF3-B0A9-B743-B1959D91FE0A} 62127872 "" "" ""
+      {6D7F6157-9658-E08B-6AE4-3872F52FB100} 67099904 "" "" ""
+      {ACF135D4-D855-E18F-24EF-16A6E8E2A5A3} 56133631 "" "" ""
+      {0BF58354-CA26-C7FA-A254-521C589E77AD} 56133631 "" "" ""
+      {19FB24BE-BA40-E842-7B33-7C7CBD802FFA} 58859228 "" "" ""
+      {A686D399-1216-0D7E-BFA8-4986949C218C} 58859228 "" "" ""
+      {90116981-9D26-CFF6-80B3-A515A89B9FDB} 56777083 "" "" ""
+      {AD5F489F-7B50-37F4-D9DE-1B5D1CDD4BED} 56777083 "" "" ""
+      {AEC9DD88-5ADA-7542-C5E5-1E77E3A78BC1} 61210487 "" "" ""
+      {6C4882A0-F02C-20FE-EED8-EE38A8E5C4E2} 61210487 "" "" ""
+      {F8819746-8E85-A86D-F354-11F643E86985} 56198815 "" "" ""
+      {6EB35897-5B80-855E-5B1D-E020C674E9C2} 56198815 "" "" ""
+      {C2BADC60-9EE3-FB06-7CBE-15C302EED86C} 59795199 "" "" ""
+      {F1AF95CB-6975-16A7-360E-C8DE8D499E8A} 59795199 "" "" ""
+      {6541F672-F03F-5F66-7438-A9480ACE8EF9} 59441007 "" "" ""
+      {0EB0306B-367E-CC23-4837-FB4F5835D51D} 59441007 "" "" ""
+      {096CF265-5B06-67DC-1AFA-B5F1F25741D0} 67069864 "" "" ""
+      {3B2C4FB1-0405-0D30-A649-DBDA30F951D1} 67069864 "" "" ""
+      {58E28F54-E65F-2FE6-8BC7-AEC8FC1B59A4} 56791551 "" "" ""
+      {D480B6D9-FD1C-CA11-F3AB-8337336DCA2C} 56791551 "" "" ""
+      {F8825989-9861-B0C0-87E0-3A0FD72226EB} 67076724 "" "" ""
+      {FEC916C1-BD5B-C48E-2FC0-9EA9EDAA6942} 67076724 "" "" ""
+      {A90A0B6F-958D-7F35-D149-C235FCB338AD} 59140863 "" "" ""
+      {D18E9630-8000-439E-D74A-10004D7A1040} 59140863 "" "" ""
+      {5E7CE8C2-D9BA-98F7-A63F-5E83133E26E2} 59229952 "" "" ""
+      {7E492150-9032-97F6-04E2-90A582C69817} 59229952 "" "" ""
+      {B16746F7-79FC-4037-198F-D824FD077BB9} 66815677 "" "" ""
+      {362E5800-B239-2619-89D7-517AEA9CE63C} 66815677 "" "" ""
+      {E236FBC9-A554-2758-24AA-EB0BDF60B76B} 60096427 "" "" ""
+      {2C40AB93-7AAE-BD94-091A-15EDA6B6D112} 60096427 "" "" ""
+      {70EB82C9-AF00-63CF-4CE6-F91352C5939A} 67072000 "" "" ""
+      {CFAA578A-E062-27B3-66E2-F097116E16E2} 67006208 "" "" ""
+      {8B343807-C260-6B87-DDDF-F39E59582B88} 57655535 "" "" ""
+      {414A3B6B-A6B7-B60F-6EAA-08DD15965CFC} 57655535 "" "" ""
+    >
+  >
+>
+`;
